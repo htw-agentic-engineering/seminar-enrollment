@@ -17,7 +17,10 @@ Brich sofort ab, schreibe nichts und antworte nur mit
 
 Sonst:
 
-1. Lies `docs/plans/issue-$1-testfaelle.md`. Schreibe genau die Testfälle, die dort stehen. Keine zusätzlichen, keine weggelassenen.
+1. Lies `docs/plans/issue-$1-testfaelle.md`. Schreibe genau die Testfälle der AK, die unter
+   „Umfang dieses Durchlaufs“ angehakt sind. Keine zusätzlichen, keine weggelassenen.
+   Ist dort kein AK angehakt, brich ab und antworte nur mit
+   „Im Testfall-Plan zu #$1 ist kein AK für diesen Durchlauf angehakt.“
 2. Lege fehlende Testdaten unter `tests/fixtures/` an.
 3. Führe `npm test` aus. Die neuen Tests müssen rot sein, weil der Code noch fehlt.
 4. Berichte als Tabelle: Testfall-ID, Testdatei, rot oder grün, Grund.
