@@ -7,7 +7,7 @@ Aufruf: `/test-write <Issue-Nummer>`.
 
 Labels am Issue #$1 (ein Label kann nur ein Mensch auf GitHub setzen):
 
-!`gh issue view $1 --json labels`
+!`gh issue view $1 --json labels 2>&1`
 
 ## Aufgabe
 

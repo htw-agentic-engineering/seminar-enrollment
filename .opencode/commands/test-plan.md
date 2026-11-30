@@ -5,7 +5,7 @@ agent: test-writer
 
 Aufruf: `/test-plan <Issue-Nummer>`. Hier ist das Issue mit allen Kommentaren:
 
-!`gh issue view $1 --comments`
+!`gh issue view $1 --comments 2>&1`
 
 ## Aufgabe
 

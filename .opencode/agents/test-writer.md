@@ -24,6 +24,8 @@ permission:
   bash:
     "*": deny
     "npm test": allow
+    # Nur lesen: Issue-Text und Labels holen
+    "gh issue view *": allow
   task: deny
   webfetch: deny
   websearch: deny
