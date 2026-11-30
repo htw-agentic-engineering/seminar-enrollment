@@ -8,7 +8,24 @@
 // welcher Sitzung gerade arbeitet.
 
 import type { Plugin } from "@opencode-ai/plugin"
-import path from "node:path"
+
+// Bewusst ohne node:path und process: In .opencode/ sind keine Node-Typen installiert,
+// und für die Pfadprüfung reicht reine Textverarbeitung.
+
+const isAbsolute = (p: string): boolean => p.startsWith("/") || /^[a-z]:\//i.test(p)
+
+// Löst "." und ".." auf. Ergebnis ohne führenden und abschließenden "/".
+const normalizeSegments = (p: string): string[] => {
+  const out: string[] = []
+  for (const seg of p.split("/")) {
+    if (seg === "" || seg === ".") continue
+    if (seg === "..") {
+      if (out.length > 0 && out[out.length - 1] !== "..") out.pop()
+      else out.push("..")
+    } else out.push(seg)
+  }
+  return out
+}
 
 const GUARDED_AGENT = "implementer"
 
@@ -32,12 +49,19 @@ const SHELL_ALLOWED = new Set([
 const WRITE_TOOLS = new Set(["edit", "write", "multiedit", "patch", "apply_patch"])
 
 export const ImplementerGuard: Plugin = async ({ worktree, directory }) => {
-  const root = worktree || directory
+  const root = (worktree || directory).replace(/\\/g, "/")
+  // Windows-Pfade (C:/…) vergleichen wir ohne Groß-/Kleinschreibung, wie das Dateisystem.
+  const caseInsensitive = /^[a-z]:\//i.test(root)
+  const fold = (s: string) => (caseInsensitive ? s.toLowerCase() : s)
+  const rootSegs = normalizeSegments(fold(root))
   const agentBySession = new Map<string, string>()
 
+  // Pfad relativ zum Projektstamm, mit "/" als Trenner. Beginnt mit "..", wenn er außerhalb liegt.
   const toRelative = (p: string): string => {
-    const rel = path.relative(root, path.resolve(root, p)).split(path.sep).join("/")
-    return process.platform === "win32" ? rel.toLowerCase() : rel
+    const raw = fold(p.replace(/\\/g, "/"))
+    const segs = isAbsolute(raw) ? normalizeSegments(raw) : normalizeSegments(fold(root) + "/" + raw)
+    const insideRoot = rootSegs.every((s, i) => segs[i] === s)
+    return insideRoot ? segs.slice(rootSegs.length).join("/") : "../" + segs.join("/")
   }
 
   const targetPaths = (args: any): string[] => {
