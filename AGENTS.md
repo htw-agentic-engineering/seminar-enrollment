@@ -13,7 +13,8 @@ Nur so weiß der Agent, wo das Projekt gerade wirklich steht.
 <!-- 2–3 Sätze. Details: docs/product/overview.md -->
 
 ## Befehle
-- Tests: <!-- z. B. python -m pytest -->
+- Tests: `npm test`
+- Typprüfung: `npm run typecheck`
 - Starten: <!-- … -->
 - Linting: <!-- … -->
 
@@ -38,8 +39,8 @@ Den passenden Skill aufrufen statt alles von Hand erklären — das spart Zeit u
 - Halte dich an die Entscheidungen in `docs/decisions/`. Weiche nicht ohne Rückfrage davon ab.
 - Bei größeren Aufgaben erst einen Plan vorlegen und auf Freigabe warten.
 - Bei Unklarheiten nachfragen, nicht raten.
-- Schreibe Tests für jedes Akzeptanzkriterium.
-- Commit-Nachrichten und Pull-Request-Titel auf Englisch nach Conventional Commits (siehe `docs/team/TEAM_CHARTA.md`).
+- Tests schreibt nur der Agent `test-writer` (`/test-plan`, `/test-write`). Andere Agenten ändern nichts in `tests/`.
+- Commit-Nachrichten und Pull-Request-Titel auf Englisch nach Conventional Commits (feat, fix, docs, test, chore …), z. B. `test: add tests for #25`.
 
 ## Nie ohne Rückfrage
 - Neue Abhängigkeiten hinzufügen
