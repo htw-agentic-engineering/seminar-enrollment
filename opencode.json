@@ -1,4 +1,14 @@
 {
   "$schema": "https://opencode.ai/config.json",
-  "instructions": ["docs/product/glossary.md", "docs/team/TEAM_CHARTA.md", "docs/current-state.md"]
+ "instructions": ["docs/product/glossary.md", "docs/team/TEAM_CHARTA.md", "docs/current-state.md"],
+  "agent": {
+    "build": {
+      "permission": {
+        "edit": {
+          "*": "allow",
+          "tests/**": "deny"
+        }
+      }
+    }
+  }
 }
