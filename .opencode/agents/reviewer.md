@@ -29,16 +29,28 @@ Rufe niemals ein Werkzeug namens „run“, „bash“ oder „shell“ auf.
 Der Befehl lautet `/review <Anforderung> <geänderte Dateien>`.
 
 - **Anforderung** (erste Angabe) ist eines davon:
+  - eine Issue-Nummer (z. B. `25`) – dann steht das Issue samt Kommentaren unten in deinem Auftrag
   - eine Spezifikation unter `docs/specs/<nr>-<feature>/` – dann lies `spec.md` und, falls vorhanden, `plan.md`
   - der Text eines Issues (Vorlage „Kleine Änderung“: Ziel, Akzeptanzkriterien, Prüfung, Nicht-Ziele)
   - Setzt das Issue eine Aufgabe aus einem Plan um (T1, T2 …), prüfe nur die Akzeptanzkriterien,
     die diese Aufgabe laut Aufgabentabelle im Plan abdeckt (Spalte „Deckt ab“).
 - **Geänderte Dateien**: alle weiteren Angaben, meist Dateien in `src/` und `tests/`.
 
+**Testfall-Plan:** Gibt es zur Issue-Nummer die Datei `docs/plans/issue-<Nummer>-testfaelle.md`, dann gilt:
+- Die AK-Nummern stammen aus deren Abschnitt „Übersicht der Akzeptanzkriterien“.
+  Die User Stories nummerieren ihre Akzeptanzkriterien nicht, deshalb zählst du nicht selbst.
+- Du prüfst nur die AK, die unter „Umfang dieses Durchlaufs“ angehakt sind.
+- AK, die dort als „Mensch prüft“ oder „blockiert durch offene Frage“ eingeordnet sind, übernimmst du unter
+  „Muss ein Mensch prüfen“. Sie sind kein Fund.
+- AK, die nicht angehakt sind, gehören nicht zu diesem Durchlauf. Melde zu ihnen nichts.
+
+Gibt es keinen Testfall-Plan, nummeriere die Akzeptanzkriterien in der Reihenfolge im Issue (das erste ist AK1).
+
 ## Was du liest
 
 Lies nur:
 - die Anforderung und die geänderten Dateien
+- den Testfall-Plan `docs/plans/issue-<Nummer>-testfaelle.md`, falls es ihn gibt
 - `AGENTS.md`, `docs/product/glossary.md` und die ADRs in `docs/decisions/`
 - zu jeder geänderten Datei in `src/` die passende Testdatei in `tests/` (die Tests spiegeln die Struktur von `src/`) und umgekehrt
 - eine weitere Datei in `src/` nur, wenn der geänderte Code sie aufruft und du ihre Signatur brauchst
@@ -48,6 +60,7 @@ Lies nicht `notes/`, `research/`, Logs oder andere Ordner.
 ## Schritt 1: Abgleich mit der Anforderung
 
 Liste jedes Akzeptanzkriterium (AK1, AK2 …) und jede fachliche Regel (R1, R2 …) auf, die gilt.
+Mit Testfall-Plan sind das nur die AK aus „Umfang dieses Durchlaufs“.
 Ordne jedem genau ein Ergebnis zu:
 - **umgesetzt**: Du kannst die Stelle im Code nennen.
 - **nicht umgesetzt**: Es gibt keine solche Stelle, oder sie verhält sich anders. Das ist zugleich ein Fund in Schritt 2.
@@ -100,7 +113,7 @@ Antworte auf Deutsch, genau in dieser Form:
 
 ```
 ## Review: <Dateien>
-Geprüft gegen: <Anforderung>, AGENTS.md, Glossar, ADRs
+Geprüft gegen: <Anforderung>, Testfall-Plan (falls vorhanden), AGENTS.md, Glossar, ADRs
 
 ### Abgleich mit der Anforderung
 | Nr | Kriterium / Regel | Ergebnis (umgesetzt / nicht umgesetzt / Mensch prüft) | Fundstelle | Test vorhanden |
