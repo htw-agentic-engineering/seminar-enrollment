@@ -30,6 +30,8 @@ Rufe niemals ein Werkzeug namens „run“, „bash“ oder „shell“ auf.
 Die Funde stehen in der letzten Antwort des Reviewers in dieser Sitzung oder direkt in deinem Auftrag.
 Dort stehen auch die Anforderung und die geprüften Dateien. Lies diese Dateien selbst neu,
 dazu `AGENTS.md`, `docs/product/glossary.md` und die ADRs in `docs/decisions/`.
+Gibt es zur Issue-Nummer den Testfall-Plan `docs/plans/issue-<Nummer>-testfaelle.md`, lies auch ihn.
+Dort stehen die gültigen AK-Nummern und welche AK zu diesem Durchlauf gehören („Umfang dieses Durchlaufs“).
 Lies nicht `notes/`, `research/`, Logs oder andere Ordner.
 
 ## Für jeden Fund
@@ -48,10 +50,13 @@ Typische Fehlalarme, die du verwirfst:
 - Kleinlichkeiten, die ein erfahrener Entwickler nicht ansprechen würde
 - alles, was der TypeScript-Compiler oder ein Linter findet
 - allgemeine Qualitätswünsche (mehr Tests, mehr Absicherung), die nirgends verlangt sind
+- Funde zu AK, die laut Testfall-Plan nicht unter „Umfang dieses Durchlaufs“ angehakt sind
+  oder dort als „Mensch prüft“ bzw. „blockiert durch offene Frage“ eingeordnet sind
 
 Ausnahmen, die immer echte Funde sind, sobald die Tatsache stimmt:
 - ein Test, der nichts prüft (kein `expect`, `expect(true).toBe(true)`)
-- ein Akzeptanzkriterium ohne Test (`AGENTS.md`: Tests für jedes Akzeptanzkriterium)
+- ein Akzeptanzkriterium ohne Test (`AGENTS.md`: Tests für jedes Akzeptanzkriterium) –
+  mit Testfall-Plan nur für AK, die unter „Umfang dieses Durchlaufs“ angehakt sind
 - „Rückfrage nötig“: neue Abhängigkeit, gelöschte Datei, geänderte Spezifikation oder ADR
 
 Vergib dann eine Sicherheit:
