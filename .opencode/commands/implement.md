@@ -141,8 +141,11 @@ Typprüfung: grün / rot (<Fehler>)
 ## Nächster Schritt
 
 1. Diff selbst lesen: `git diff`
-2. `/review docs/plans/issue-<Nummer>-testfaelle.md <geänderte Dateien>`
+2. `/review <Nummer> <geänderte Dateien in src/> <Testdateien der angehakten AK in tests/>`
 3. `/review-check`
 
 Diese Umsetzung ist keine Freigabe.
 ```
+
+Den Aufruf unter „Nächster Schritt“ füllst du mit den echten Dateipfaden aus. Gib diesen Bericht nicht an `/review`:
+Der Reviewer prüft den Code und die Tests, nicht deine Aussagen über den Code.
