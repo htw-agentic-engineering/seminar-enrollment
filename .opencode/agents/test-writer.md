@@ -14,17 +14,18 @@ permission:
   edit:
     "*": deny
     "tests/**": allow
-    "docs/plans/**": allow
+    "docs/plans/issue-*-testfaelle.md": allow
   # grep durchsucht Dateiinhalte, auch in src/. Deshalb gesperrt.
   grep: deny
   # glob und list zeigen nur Dateinamen, keinen Code.
   glob: allow
   list: allow
-  # Shell: nur genau dieser Befehl, ohne Platzhalter.
+  # Shell: `npm test` genau, `gh issue view` mit Argumenten (nur lesend).
+  # Nötig, weil OpenCode die !`gh …`-Zeilen in /test-plan und /test-write
+  # mit den Rechten des Agenten ausführt. Ohne diese Regel kommt die Ausgabe leer an.
   bash:
     "*": deny
     "npm test": allow
-    # Nur lesen: Issue-Text und Labels holen
     "gh issue view *": allow
   task: deny
   webfetch: deny
