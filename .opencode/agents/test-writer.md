@@ -1,7 +1,7 @@
 ---
 description: Leitet aus Akzeptanzkriterien Testfälle ab und schreibt sie als Tests, ohne die Implementierung zu sehen
 mode: primary
-model: saia/glm-5.3
+model: saia/glm-5.3-flash
 permission:
   # OpenCode 1.x: Pro Werkzeug gilt die letzte passende Regel.
   # Deshalb steht "*" immer zuerst, die Ausnahmen danach.
@@ -24,6 +24,8 @@ permission:
   bash:
     "*": deny
     "npm test": allow
+    # Nur lesen: Issue-Text und Labels holen
+    "gh issue view *": allow
   task: deny
   webfetch: deny
   websearch: deny
