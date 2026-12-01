@@ -1,7 +1,7 @@
 ---
 description: Setzt ein Issue um, bis die freigegebenen Tests grün sind. Strikter Umsetzer, ändert nie Tests, Specs oder ADRs.
 mode: primary
-model: saia/glm-5.3
+model: saia/deepseek-v4.1-flash-1017
 temperature: 0.1
 permission:
   # OpenCode 1.x: Pro Werkzeug gilt die letzte passende Regel.
