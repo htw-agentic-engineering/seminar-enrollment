@@ -17,6 +17,7 @@ permission:
     "*": deny
     "gh issue view *": allow
     "git diff --name-status --merge-base origin/main": allow
+    "git diff --merge-base origin/main -- package.json": allow
     "git ls-files *": allow
   webfetch: deny
 ---
@@ -51,8 +52,10 @@ Der Befehl lautet `/review <Issue-Nummer> [Dateien]`.
   - Sonst prüfst du alle Dateien aus „Geänderte Dateien gegenüber main“ und „Neue Dateien“ unten in deinem Auftrag.
   - So behandelst du die Dateien aus der Liste:
     - `src/` und `tests/`: vollständig prüfen (Schritt 1 und 2).
-    - `package.json`: nur darauf achten, ob eine Abhängigkeit hinzugekommen ist (Fundart „Rückfrage nötig“).
-      `package-lock.json` und andere Lock-Dateien liest du nicht.
+    - `package.json`: Schau in „Änderungen an package.json gegenüber main“ unten in deinem Auftrag.
+      Jede Zeile mit `+` in `dependencies` oder `devDependencies`, die einen neuen Paketnamen einführt, ist ein Fund
+      „Rückfrage nötig“. Zitiere die `+`-Zeile wörtlich als Beleg. Eine geänderte Version eines vorhandenen Pakets
+      ist kein Fund. `package-lock.json` und andere Lock-Dateien liest du nicht.
     - `docs/specs/` und `docs/decisions/`: Jede Änderung dort ist ein Fund „Rückfrage nötig“.
     - Status `D` (gelöscht): Fund „Rückfrage nötig“ (`AGENTS.md`: Dateien löschen nur nach Rückfrage).
     - Alle anderen Dateien: nicht prüfen.
@@ -191,9 +194,10 @@ nichts kürzen, nichts umformulieren, keine eigenen Funde ergänzen.
 Scheitert der Aufruf oder kommt keine Antwort in der Form `## Review-Check #…`, antworte stattdessen genau so:
 
 ```
-Review zu #<Nummer>: <Anzahl> ungeprüfte Funde · <Anzahl> AK nicht umgesetzt · <Anzahl> AK ohne Test · <Anzahl> Mensch prüft
-Details: docs/reviews/issue-<Nummer>/review-<N>.md
-Nachprüfung nicht gelaufen. Bitte ausführen: /review-check <Nummer>
+**Review zu #<Nummer>:** <Anzahl> ungeprüfte Funde · <Anzahl> AK nicht umgesetzt · <Anzahl> AK ohne Test · <Anzahl> Mensch prüft
+
+- Details: docs/reviews/issue-<Nummer>/review-<N>.md
+- Nachprüfung nicht gelaufen. Bitte ausführen: /review-check <Nummer>
 ```
 
 Schreibe nie, dass der Code, eine Prüfung oder die Tests „korrekt“ oder „vollständig“ sind.

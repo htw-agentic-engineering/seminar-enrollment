@@ -74,11 +74,19 @@ Typische Fehlalarme, die du verwirfst:
 - Funde zu AK, die laut Testfall-Plan nicht unter „Umfang dieses Durchlaufs“ angehakt sind
   oder dort als „Mensch prüft“ bzw. „blockiert durch offene Frage“ eingeordnet sind
 
+Neue Abhängigkeit: Du siehst den Diff von `package.json` nicht selbst. Als Tatsache gilt: Der Reviewer zitiert eine
+`+`-Zeile aus dem Diff, und das Paket steht tatsächlich in `package.json` (lies die Datei). Ob es im Code benutzt wird,
+spielt keine Rolle.
+
 Ausnahmen, die immer echte Funde sind, sobald die Tatsache stimmt:
 - ein Test, der nichts prüft (kein `expect`, `expect(true).toBe(true)`)
 - ein Akzeptanzkriterium ohne Test (`AGENTS.md`: Tests für jedes Akzeptanzkriterium) –
   mit Testfall-Plan nur für AK, die unter „Umfang dieses Durchlaufs“ angehakt sind
 - „Rückfrage nötig“: neue Abhängigkeit, gelöschte Datei, geänderte Spezifikation oder ADR
+- Glossar: Ein Name im geänderten Code weicht von der Spalte „Im Code“ ab (`AGENTS.md`: „Verwende ausschließlich
+  die Begriffe aus `docs/product/glossary.md`“). Das ist keine Kleinlichkeit und keine „reine Namensfrage“.
+
+Für diese Ausnahmen gilt: Stimmt die Tatsache, ist die Sicherheit mindestens 90.
 
 Vergib dann eine Sicherheit:
 - 0–25: wahrscheinlich Fehlalarm
@@ -138,14 +146,18 @@ nichts davor und nichts danach:
 
 ```
 ## Review-Check #<Nummer>: <Anzahl> Funde beheben
-F<Nr>. <Datei:Zeile> – <Problem in einem Satz> (<AK/Regel, falls zutreffend>)
-Mensch prüft: <Punkte kurz, kommagetrennt, oder „–“>
-Verworfen: <Anzahl> · Details: docs/reviews/issue-<Nummer>/<Dateiname>
+
+- **F<Nr>** <Datei:Zeile> – <Problem in einem Satz> (<AK/Regel, falls zutreffend>)
+- **F<Nr>** …
+
+**Mensch prüft:** <Punkte, je höchstens fünf Wörter, kommagetrennt, oder „–“>
+**Verworfen:** <Anzahl> · Details: docs/reviews/issue-<Nummer>/<Dateiname>
 Keine Freigabe.
 ```
 
-Gibt es keine bestätigten Funde, lautet die erste Zeile `## Review-Check #<Nummer>: Keine bestätigten Funde`
-und die Fundzeilen entfallen.
+Jeder Fund ist ein eigener Listenpunkt, beginnend mit `- ` (sonst laufen die Zeilen im Chat zu einem Absatz zusammen).
+Die Leerzeilen gehören zur Form. Gibt es keine bestätigten Funde, lautet die erste Zeile
+`## Review-Check #<Nummer>: Keine bestätigten Funde` und die Liste entfällt.
 
 Kann die Datei nicht geschrieben werden, gib stattdessen den vollständigen Bericht im Chat aus
 und schreibe in die erste Zeile: `Bericht konnte nicht gespeichert werden.`
