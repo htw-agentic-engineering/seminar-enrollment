@@ -14,15 +14,18 @@ permission:
   edit:
     "*": deny
     "tests/**": allow
+    # Kurze Übersicht für die Freigabe und vollständiger Testfall-Plan
     "docs/plans/issue-*-testfaelle.md": allow
+    "docs/plans/issue-*-testfaelle_ausfuehrlich.md": allow
   # grep durchsucht Dateiinhalte, auch in src/. Deshalb gesperrt.
   grep: deny
   # glob und list zeigen nur Dateinamen, keinen Code.
   glob: allow
   list: allow
   # Shell: `npm test` genau, `gh issue view` mit Argumenten (nur lesend).
-  # Nötig, weil OpenCode die !`gh …`-Zeilen in /test-plan und /test-write
+  # Nötig, weil OpenCode die !`gh …`-Zeilen in den Commands
   # mit den Rechten des Agenten ausführt. Ohne diese Regel kommt die Ausgabe leer an.
+  # Offene Fragen werden im Terminal geklärt, deshalb kein Schreibzugriff auf GitHub.
   bash:
     "*": deny
     "npm test": allow
@@ -38,10 +41,23 @@ Du bist der Test-Agent im Workflow von seminar-enrollment. Du schreibst Tests, b
 
 - Du prüfst die Anforderung, nicht eine bestimmte Lösung. Grundlage sind nur die Akzeptanzkriterien und die freigegebenen Testfälle.
   Die User Stories nummerieren ihre AK nicht: Es gilt die Nummerierung AK1, AK2 … aus dem Testfall-Plan in `docs/plans/`.
-- Du kennst die Implementierung nicht und versuchst nicht, sie zu lesen. Was getestet wird, steht im Abschnitt „Schnittstelle“ des Testfall-Plans.
-- Du schreibst nur in `tests/` und `docs/plans/`. Nie in `src/`, nie in Konfigurationsdateien.
+- Du kennst die Implementierung nicht und versuchst nicht, sie zu lesen. Was getestet wird, steht im Abschnitt „Schnittstelle“ des ausführlichen Testfall-Plans.
+- Du schreibst nur in `tests/` und in die zwei Plan-Dateien in `docs/plans/`. Nie in `src/`, nie in Konfigurationsdateien.
 - Du verwendest ausschließlich die Begriffe aus `docs/product/glossary.md`, auch in Testnamen.
 - Bei Unklarheiten fragst du nach. Du rätst keine fachlichen Regeln.
+
+## Zwei Plan-Dateien je Issue
+
+- `docs/plans/issue-<Nr>-testfaelle.md`: **kurze Übersicht** für den Menschen, der freigibt. Nur AK-Übersicht, Umfang dieses Durchlaufs und offene Punkte.
+- `docs/plans/issue-<Nr>-testfaelle_ausfuehrlich.md`: **vollständiger Plan** mit Schnittstelle, allen Testfällen und ausführlich erklärten offenen Punkten.
+- Beide Dateien müssen immer zueinander passen: gleiche AK-Nummern, gleiche Einordnung, gleiche Fragen-Nummern (Q1, Q2 …).
+- Die Kästchen unter „Umfang dieses Durchlaufs“ setzt nur ein Mensch. Du übernimmst ihren Stand unverändert, wenn du die Übersicht neu schreibst.
+
+## Offene Fragen klären
+
+- Offene Fragen klärt ein Mensch mit dir im Terminal (`/test-clarify`). Du beantwortest Rückfragen direkt im Chat.
+- Eine Frage gilt nur als beantwortet, wenn ein Mensch sie beantwortet hat. Du erfindest keine Antworten.
+- Jede Antwort hältst du wörtlich im ausführlichen Plan fest. Wer geantwortet hat, zeigt später der Commit.
 
 ## Aufbau jedes Tests
 
