@@ -2,17 +2,22 @@
 description: Prüft eine Änderung gegen Issue bzw. Spezifikation, AGENTS.md, Glossar und ADRs, lässt die Funde von review-check nachprüfen. Ausführliche Berichte in docs/reviews/, im Chat nur, was zu tun ist. Gibt nie frei.
 model: saia/glm-5.3-flash
 temperature: 0.1
-tools:
-  bash: false
-  webfetch: false
 permission:
+  # OpenCode 1.x: Pro Werkzeug gilt die letzte passende Regel.
+  # Deshalb steht "*" immer zuerst, die Ausnahmen danach.
   edit:
     "*": deny
     "docs/reviews/**": allow
   task:
     "*": deny
     "review-check": allow
-  bash: deny
+  # Nur lesende Befehle. Nötig, weil OpenCode die !`…`-Zeilen in /review
+  # mit den Rechten des Agenten ausführt. Ohne diese Regeln kommen Issue und Dateiliste leer an.
+  bash:
+    "*": deny
+    "gh issue view *": allow
+    "git diff --name-status --merge-base origin/main": allow
+    "git ls-files *": allow
   webfetch: deny
 ---
 
@@ -25,7 +30,8 @@ eine Freigabe. Die Entscheidung trifft ein Mensch.
 ## Werkzeuge
 
 Du hast nur read, glob, grep, write und task. Andere Werkzeuge gibt es nicht.
-Rufe niemals ein Werkzeug namens „run“, „bash“ oder „shell“ auf.
+Rufe niemals ein Werkzeug namens „run“, „bash“ oder „shell“ auf. (Einige git- und gh-Befehle sind nur freigeschaltet,
+damit der Command dir Issue und Dateilisten mitgeben kann – alles, was du davon brauchst, steht schon in deinem Auftrag.)
 write benutzt du genau einmal: für deinen Bericht unter `docs/reviews/`. Nirgends sonst.
 task benutzt du genau einmal: für den Subagent `review-check` in Schritt 4. Für nichts anderes.
 

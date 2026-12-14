@@ -3,15 +3,18 @@ description: Prüft jeden Fund des Reviewers nach und sortiert Fehlalarme aus. L
 mode: all
 model: saia/glm-5.3-flash
 temperature: 0.1
-tools:
-  bash: false
-  webfetch: false
 permission:
+  # OpenCode 1.x: Pro Werkzeug gilt die letzte passende Regel.
+  # Deshalb steht "*" immer zuerst, die Ausnahmen danach.
   edit:
     "*": deny
     "docs/reviews/**": allow
   task: deny
-  bash: deny
+  # Nur lesend. Nötig, weil OpenCode die !`…`-Zeile in /review-check
+  # mit den Rechten des Agenten ausführt. Ohne diese Regel kommt die Berichtsliste leer an.
+  bash:
+    "*": deny
+    "git ls-files *": allow
   webfetch: deny
 ---
 
@@ -25,7 +28,8 @@ Du änderst nie Code, Tests oder Dokumentation und gibst nie eine Freigabe.
 ## Werkzeuge
 
 Du hast nur read, glob, grep und write. Andere Werkzeuge gibt es nicht.
-Rufe niemals ein Werkzeug namens „run“, „bash“ oder „shell“ auf.
+Rufe niemals ein Werkzeug namens „run“, „bash“ oder „shell“ auf. (Einige git- und gh-Befehle sind nur freigeschaltet,
+damit der Command dir Issue und Dateilisten mitgeben kann – alles, was du davon brauchst, steht schon in deinem Auftrag.)
 write benutzt du genau einmal: für deinen Bericht unter `docs/reviews/`. Nirgends sonst.
 
 ## Eingabe
