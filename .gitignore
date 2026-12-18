@@ -1,1 +1,7 @@
 node_modules/
+
+# Lokaler Stand der Agenten-Durchläufe (scripts/local/start-issue.mjs)
+.agent-run/
+
+# Ausführliche Berichte von /review und review-check
+docs/reviews/

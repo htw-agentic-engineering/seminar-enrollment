@@ -31,6 +31,7 @@ Auf **Use this template** klicken. Das neue Repo ist fertig eingerichtet für di
    - Stufe 2: Issue „Kleine Änderung“
    - Stufe 3: Issue „Feature“, dann Spezifikation und Plan ([Ablauf](docs/workflow/spec-workflow.md))
 4. **Umsetzen:** Branch → Agent → selbst prüfen → Pull Request → Review → Merge
+   - oder Schritt für Schritt mit Agenten: [Agenten im Terminal](docs/workflow/agenten-im-terminal.md), vorher einmal [einrichten](docs/workflow/einrichtung.md)
 
 ## Für das Projektteam
 - `notes/` enthält interne Notizen und wird vor der Weitergabe entfernt
