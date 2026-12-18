@@ -1,0 +1,3 @@
+#!/bin/sh
+# Zeigt nach jedem git pull die nächsten Issues. Einschalten: npm run setup
+node scripts/local/next.mjs || true
