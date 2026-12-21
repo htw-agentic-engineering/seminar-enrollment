@@ -5,7 +5,8 @@ agent: review-check
 
 Prüfe die Funde aus dem neuesten Review zu diesem Issue nach deinen Anweisungen.
 
-Angaben beim Aufruf (erste = Issue-Nummer, weitere = zusätzliche Funde, falls vorhanden): $ARGUMENTS
+Issue-Nummer: $1
+Zusätzliche Funde (leer = keine): $2
 
 ## Vorhandene Berichte zu diesem Issue
 

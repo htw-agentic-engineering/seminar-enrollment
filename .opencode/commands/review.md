@@ -5,7 +5,8 @@ agent: reviewer
 
 Prüfe diese Änderung nach deinen Anweisungen.
 
-Angaben beim Aufruf (erste = Issue-Nummer, weitere = Dateien, die nur geprüft werden sollen): $ARGUMENTS
+Issue-Nummer: $1
+Nur diese Dateien prüfen (leer = alle geänderten Dateien unten): $2
 
 ## Issue
 (Steht hier eine Fehlermeldung oder nichts, war die erste Angabe keine gültige Issue-Nummer.)

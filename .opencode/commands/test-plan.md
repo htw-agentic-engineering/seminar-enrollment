@@ -3,7 +3,12 @@ description: Schritt 2 – schlägt je Akzeptanzkriterium Testfälle vor und leg
 agent: test-writer
 ---
 
-Aufruf: `/test-plan <Issue-Nummer>`. Hier ist das Issue mit allen Kommentaren:
+Aufruf: `/test-plan <Issue-Nummer>`. Hier ist das Issue:
+
+!`gh issue view $1 2>&1`
+
+## Kommentare zum Issue
+(Leer, wenn es keine Kommentare gibt. Ohne Terminal gibt `--comments` nur die Kommentare aus, deshalb getrennt.)
 
 !`gh issue view $1 --comments 2>&1`
 
