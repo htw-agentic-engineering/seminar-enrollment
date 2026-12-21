@@ -28,6 +28,7 @@ export const toApplication = (row: db.Application): Application => ({
 export const toAssignment = (row: db.Assignment): Assignment => ({
   sNumber: row.sNumber,
   projectSeminarId: row.projectSeminarId,
+  manual: row.manual,
 })
 
 export const toUser = (row: db.User): User => ({

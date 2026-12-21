@@ -26,7 +26,7 @@ Nach `npm run db:seed` gibt es diese Konten (alle erfunden, ohne Passwort in der
 
 | Sicht | Anmeldekennung | Besonderheit |
 | --- | --- | --- |
-| Administration | `admin.demo` | sieht und verwaltet alles |
+| Administration und Professor | `admin.demo` | alle Ansichten und Rechte, betreut PS-11, darf Zuteilungen von Hand ändern |
 | Professor | `prof.beispiel` | betreut PS-01 |
 | Professor | `prof.muster` | betreut PS-02 |
 | Studierende | `s0000001` | hat schon eine Bewerbung |
