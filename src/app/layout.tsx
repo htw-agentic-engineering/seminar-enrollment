@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 
-export const metadata = { title: 'Seminareinschreibung' }
+export const metadata = { title: 'Seminar-Einschreibung' }
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
