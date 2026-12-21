@@ -15,10 +15,27 @@ export class PrismaAssignmentRepository implements AssignmentRepository {
     return rows.map(toAssignment)
   }
 
-  async replaceAll(assignments: Assignment[]): Promise<void> {
-    await this.prisma.$transaction([
-      this.prisma.assignment.deleteMany(),
-      this.prisma.assignment.createMany({ data: assignments }),
-    ])
+  async assignManually(sNumber: string, projectSeminarId: string): Promise<void> {
+    await this.prisma.assignment.upsert({
+      where: { sNumber },
+      create: { sNumber, projectSeminarId, manual: true },
+      update: { projectSeminarId, manual: true },
+    })
+  }
+
+  async remove(sNumber: string): Promise<void> {
+    await this.prisma.assignment.deleteMany({ where: { sNumber } })
+  }
+
+  async replaceProposal(proposal: Omit<Assignment, 'manual'>[]): Promise<void> {
+    await this.prisma.$transaction(async (tx) => {
+      await tx.assignment.deleteMany({ where: { manual: false } })
+      const kept = new Set((await tx.assignment.findMany()).map((row) => row.sNumber))
+      await tx.assignment.createMany({
+        data: proposal
+          .filter((a) => !kept.has(a.sNumber))
+          .map(({ sNumber, projectSeminarId }) => ({ sNumber, projectSeminarId, manual: false })),
+      })
+    })
   }
 }

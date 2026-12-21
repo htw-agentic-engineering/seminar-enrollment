@@ -25,6 +25,8 @@ Vor Arbeiten an der Oberfläche `docs/design/README.md` lesen.
 ## Datenbank und Testdaten
 - Einrichtung: README, Abschnitt „Schnellstart“
 - Testdaten: `tests/fixtures/testdata.json` (erfunden, speist Tests und Seed)
+- `ADMINISTRATION` darf alles: alle Ansichten, alle Aktionen, auch als Professor.
+- Zuteilungen von Hand mit `assignManually`, Ergebnisse des Algorithmus mit `replaceProposal` (Handänderungen bleiben erhalten).
 - Demo-Nutzer und Rollen: README, Abschnitt „Demo-Nutzer“. Keine Passwörter in der Datenbank (ADR-004); Rechte immer auf dem Server prüfen (ADR-001).
 - Prisma nur in `src/infrastructure/`. Das Schema liegt in `src/infrastructure/prisma/schema.prisma`.
 - Schemaänderungen und Migrationen führt ein Mensch aus (`npx prisma migrate dev`, danach `npx prisma generate`). Braucht eine Aufgabe ein neues Feld, zuerst nachfragen.

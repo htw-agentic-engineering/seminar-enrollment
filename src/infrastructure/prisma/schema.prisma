@@ -70,4 +70,5 @@ model Assignment {
   sNumber          String         @id
   projectSeminarId String
   projectSeminar   ProjectSeminar @relation(fields: [projectSeminarId], references: [id])
+  manual           Boolean        @default(false)
 }
