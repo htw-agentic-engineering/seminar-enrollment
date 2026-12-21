@@ -593,7 +593,7 @@
     {
       "id": "ps-01",
       "number": "PS-01",
-      "title": "Agentic Engineering",
+      "title": "Machine Learning in der Praxis",
       "professor": "Prof. Beispiel",
       "capacity": 6,
       "professorUserId": "u-prof-01"
@@ -601,7 +601,7 @@
     {
       "id": "ps-02",
       "number": "PS-02",
-      "title": "Webentwicklung in der Praxis",
+      "title": "Cloud-native Softwareentwicklung",
       "professor": "Prof. Muster",
       "capacity": 6,
       "professorUserId": "u-prof-02"
@@ -609,7 +609,7 @@
     {
       "id": "ps-03",
       "number": "PS-03",
-      "title": "Datenanalyse mit offenen Daten",
+      "title": "Datenbanken und Big Data",
       "professor": "Prof. Probe",
       "capacity": 6,
       "professorUserId": "u-prof-03"
@@ -617,7 +617,7 @@
     {
       "id": "ps-04",
       "number": "PS-04",
-      "title": "IT-Sicherheit im Mittelstand",
+      "title": "IT-Sicherheit und Compliance",
       "professor": "Prof. Test",
       "capacity": 6,
       "professorUserId": "u-prof-04"
@@ -625,7 +625,7 @@
     {
       "id": "ps-05",
       "number": "PS-05",
-      "title": "Mobile Anwendungen",
+      "title": "Agile Softwareentwicklung",
       "professor": "Prof. Entwurf",
       "capacity": 6,
       "professorUserId": "u-prof-05"
@@ -633,7 +633,7 @@
     {
       "id": "ps-06",
       "number": "PS-06",
-      "title": "Prozessautomatisierung",
+      "title": "Digital Entrepreneurship",
       "professor": "Prof. Vorlage",
       "capacity": 6,
       "professorUserId": "u-prof-06"
@@ -641,7 +641,7 @@
     {
       "id": "ps-07",
       "number": "PS-07",
-      "title": "Visualisierung und Dashboards",
+      "title": "Software Quality Engineering",
       "professor": "Prof. Attrappe",
       "capacity": 6,
       "professorUserId": "u-prof-07"
@@ -649,7 +649,7 @@
     {
       "id": "ps-08",
       "number": "PS-08",
-      "title": "Cloud-Infrastruktur",
+      "title": "IT-Projektmanagement in der Praxis",
       "professor": "Prof. Modell",
       "capacity": 6,
       "professorUserId": "u-prof-08"
@@ -657,7 +657,7 @@
     {
       "id": "ps-09",
       "number": "PS-09",
-      "title": "Softwarequalität und Testen",
+      "title": "Agentic Engineering",
       "professor": "Prof. Skizze",
       "capacity": 6,
       "professorUserId": "u-prof-09"
@@ -665,7 +665,7 @@
     {
       "id": "ps-10",
       "number": "PS-10",
-      "title": "Digitale Verwaltung",
+      "title": "Prozessautomatisierung",
       "professor": "Prof. Platzhalter",
       "capacity": 6,
       "professorUserId": "u-prof-10"

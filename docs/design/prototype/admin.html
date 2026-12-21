@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin — Projektseminarzuordnungen WS 2026/27 · HTW Dresden</title>
+
+
+  <style>
+    :root {
+      --orange:       #E05A1C;
+      --orange-dark:  #C44E18;
+      --dark:         #1D1D1B;
+      --surface:      #FFFFFF;
+      --bg:           #F0F0F0;
+      --border:       #C2C2C2;
+      --border-light: #E0E0E0;
+      --text:         #1D1D1B;
+      --soft:         #5C5C5C;
+      --muted:        #9A9A9A;
+      --r1:           #E05A1C;
+      --r2:           #B84818;
+      --r3:           #8C3610;
+      --success:      #217A3C;
+      --success-bg:   #F0F7F2;
+      --error:        #C00000;
+      --error-bg:     #FFF5F4;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 16px; }
+    body { font-family: 'Open Sans', 'Helvetica Neue', Arial, sans-serif; background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased; min-height: 100vh; }
+    :focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
+
+    /* ── Header ────────────────────────────────────────── */
+    .admin-header { background: var(--dark); border-bottom: 3px solid var(--orange); position: sticky; top: 0; z-index: 20; }
+    .admin-header-inner { max-width: 1200px; margin: 0 auto; padding: 0 24px; height: 54px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .header-brand { display: flex; align-items: center; gap: 14px; min-width: 0; }
+    .header-logo-box { width: 34px; height: 34px; background: var(--orange); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .header-logo-box span { color: #fff; font-size: 9px; font-weight: 700; letter-spacing: .05em; }
+    .header-sep { width: 1px; height: 24px; background: rgba(255,255,255,.15); flex-shrink: 0; }
+    .header-ctx-title { font-size: 13px; font-weight: 600; color: #fff; }
+    .header-ctx-meta { font-size: 10px; color: rgba(255,255,255,.4); text-transform: uppercase; letter-spacing: .08em; margin-top: 1px; }
+    .admin-badge { display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.2); font-size: 10px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: rgba(255,255,255,.75); }
+    .admin-badge-dot { width: 5px; height: 5px; background: var(--orange); border-radius: 50%; }
+    .header-nav a { font-size: 11px; color: rgba(255,255,255,.55); text-decoration: none; display: flex; align-items: center; gap: 5px; transition: color .12s; }
+    .header-nav a:hover { color: rgba(255,255,255,.85); }
+
+    /* ── Fristleiste ───────────────────────────────────── */
+    .frist-bar { background: var(--surface); border-bottom: 1px solid var(--border-light); }
+    .frist-bar-inner { max-width: 1200px; margin: 0 auto; padding: 7px 24px; display: flex; align-items: center; gap: 10px; font-size: 12px; color: var(--soft); }
+    .frist-dot { width: 7px; height: 7px; background: #d97706; flex-shrink: 0; }
+
+    /* ── Main ──────────────────────────────────────────── */
+    .admin-main { max-width: 1200px; margin: 0 auto; padding: 28px 24px 80px; }
+
+    /* ── Stats-Leiste ──────────────────────────────────── */
+    .stats-bar { background: var(--surface); border: 1px solid var(--border); border-top: 2px solid var(--dark); display: flex; margin-bottom: 28px; }
+    .stats-item { flex: 1; padding: 18px 22px; border-right: 1px solid var(--border-light); }
+    .stats-item:last-child { border-right: none; }
+    .stats-num { font-size: 26px; font-weight: 700; letter-spacing: -.02em; line-height: 1; color: var(--text); margin-bottom: 5px; }
+    .stats-num.hl { color: var(--orange); }
+    .stats-num.ts { font-size: 15px; letter-spacing: 0; font-family: 'IBM Plex Mono', monospace; }
+    .stats-desc { font-size: 12px; color: var(--soft); }
+    .stats-sub  { font-size: 11px; color: var(--muted); margin-top: 3px; }
+    .rank-dist { display: flex; align-items: center; gap: 12px; margin-top: 8px; }
+    .rank-dist-item { display: flex; align-items: center; gap: 5px; font-size: 11px; color: var(--soft); }
+    .rank-dist-dot { width: 8px; height: 8px; flex-shrink: 0; }
+    .rank-dist-dot.r1 { background: var(--r1); }
+    .rank-dist-dot.r2 { background: var(--r2); }
+    .rank-dist-dot.r3 { background: var(--r3); }
+    .dist-bar { display: flex; height: 4px; margin-top: 10px; gap: 1px; }
+    .dist-seg { height: 100%; }
+    .dist-seg.r1 { background: var(--r1); }
+    .dist-seg.r2 { background: var(--r2); }
+    .dist-seg.r3 { background: var(--r3); }
+    @media (max-width: 700px) { .stats-bar { flex-wrap: wrap; } .stats-item { flex: 0 0 50%; border-bottom: 1px solid var(--border-light); } }
+
+    /* ── Studiendekan-Aktionsleiste ────────────────────── */
+    .studiendekan-bar {
+      background: var(--success-bg);
+      border: 1px solid #c3dfc9;
+      border-left: 3px solid var(--success);
+      padding: 14px 20px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      margin-bottom: 28px; font-size: 13px; color: var(--text);
+      flex-wrap: wrap; gap: 12px;
+    }
+    .studiendekan-info { flex: 1; min-width: 200px; line-height: 1.5; }
+    .studiendekan-info strong { color: var(--success); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 10px 20px; font-family: inherit; font-size: 12px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; border: 2px solid transparent; border-radius: 0; cursor: pointer; transition: background .12s, color .12s, border-color .12s; white-space: nowrap; }
+    .btn-primary { background: var(--success); color: #fff; border-color: var(--success); }
+    .btn-primary:hover { background: #1a6232; border-color: #1a6232; }
+
+    /* ── Abschnittsüberschriften ───────────────────────── */
+    .section { margin-bottom: 36px; }
+    .page-h2 { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 14px; padding-left: 10px; border-left: 3px solid var(--orange); line-height: 1.3; }
+
+    /* ── Tabellen ──────────────────────────────────────── */
+    .data-table { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--border); border-top: 2px solid var(--dark); }
+    .data-table th { text-align: left; padding: 10px 16px; font-size: 12px; font-weight: 600; color: var(--soft); background: #F6F6F6; border-bottom: 1px solid var(--border); white-space: nowrap; }
+    .data-table td { padding: 13px 16px; font-size: 13px; border-bottom: 1px solid var(--border-light); vertical-align: middle; }
+    .data-table tr:last-child td { border-bottom: none; }
+    .data-table tbody tr:hover td { background: #FAFAFA; }
+    .table-footer { background: #F6F6F6; border-top: 1px solid var(--border-light); padding: 9px 16px; display: flex; align-items: center; justify-content: space-between; font-size: 11px; color: var(--muted); }
+
+    .seminar-name { font-size: 13px; font-weight: 600; }
+    .seminar-full { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+    .auslastung-wrap { display: flex; align-items: center; gap: 10px; }
+    .auslastung-bar  { flex: 1; height: 5px; background: var(--border-light); min-width: 60px; }
+    .auslastung-fill { height: 100%; background: var(--orange); }
+    .auslastung-pct  { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--soft); flex-shrink: 0; min-width: 32px; }
+
+    .rang-chips { display: flex; gap: 5px; flex-wrap: wrap; }
+    .rang-chip  { display: flex; align-items: center; gap: 4px; padding: 2px 7px; font-size: 11px; border: 1px solid var(--border-light); }
+    .rang-chip-dot { width: 6px; height: 6px; }
+    .rang-chip-dot.r1 { background: var(--r1); }
+    .rang-chip-dot.r2 { background: var(--r2); }
+    .rang-chip-dot.r3 { background: var(--r3); }
+
+    .rank-badge { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 600; color: #fff; flex-shrink: 0; }
+    .rank-badge.r1 { background: var(--r1); }
+    .rank-badge.r2 { background: var(--r2); }
+    .rank-badge.r3 { background: var(--r3); }
+
+    .status-chip { display: inline-flex; align-items: center; gap: 5px; padding: 2px 8px; font-size: 11px; font-weight: 500; }
+    .status-chip.ok   { background: var(--success-bg); color: var(--success); }
+    .status-chip.warn { background: #FEF0E8; color: var(--orange); }
+    .status-chip-dot  { width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
+
+    /* Motivationsschreiben expand */
+    .expand-btn { background: none; border: 1px solid var(--border-light); cursor: pointer; padding: 2px 7px; font-family: inherit; font-size: 10px; color: var(--muted); display: inline-flex; align-items: center; gap: 4px; transition: border-color .12s, color .12s; }
+    .expand-btn:hover { border-color: var(--orange); color: var(--orange); }
+    .expand-btn svg { transition: transform .15s; }
+    .expand-btn.open svg { transform: rotate(180deg); }
+    .motiv-expand-row { display: none; }
+    .motiv-expand-row.visible { display: table-row; }
+    .motiv-expand-cell { padding: 10px 16px 14px 48px !important; background: #FAFAFA !important; font-size: 12px; color: var(--soft); font-style: italic; line-height: 1.65; border-left: 3px solid var(--orange) !important; }
+
+    @media (max-width: 768px) {
+      .admin-main { padding: 20px 16px 60px; }
+      .data-table th:nth-child(5), .data-table td:nth-child(5) { display: none; }
+      .data-table th:nth-child(8), .data-table td:nth-child(8) { display: none; }
+    }
+
+    /* ── Manuelle Zuordnung ────────────────────────────── */
+    .assign-select { font-family: inherit; font-size: 12px; padding: 5px 7px; border: 1.5px solid var(--border); background: var(--surface); color: var(--text); border-radius: 0; max-width: 170px; cursor: pointer; }
+    .assign-select:focus { outline: none; border-color: var(--orange); }
+    .assign-select.changed { border-color: var(--orange); background: #FFFBF9; font-weight: 600; }
+    .assign-select.full { border-color: var(--error); background: var(--error-bg); }
+    .origin-chip { display: inline-flex; align-items: center; gap: 4px; padding: 1px 6px; font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; background: #EEF4FB; color: #1B5E9E; margin-left: 6px; }
+    .cap-warn { font-size: 11px; color: var(--error); margin-top: 4px; }
+    .btn-ghost { background: transparent; color: var(--soft); border-color: var(--border); }
+    .btn-ghost:hover { border-color: var(--soft); color: var(--text); }
+    .publish-note { font-size: 11px; color: var(--muted); margin-top: 6px; }
+
+    /* Prototyp-Hinweis */
+    .proto-bar { position: fixed; bottom: 0; left: 0; right: 0; z-index: 40; background: var(--dark); color: rgba(255,255,255,.72); border-top: 2px solid var(--orange); padding: 7px 16px; font-size: 11px; line-height: 1.4; text-align: center; }
+    .proto-bar strong { color: #fff; font-weight: 600; }
+    .proto-bar a { color: var(--orange); text-decoration: none; border-bottom: 1px dotted rgba(224,90,28,.6); }
+  </style>
+</head>
+
+<body>
+
+<header class="admin-header">
+  <div class="admin-header-inner">
+    <div class="header-brand">
+      <div class="header-logo-box"><span>HTW</span></div>
+      <div class="header-sep"></div>
+      <div>
+        <div class="header-ctx-title">Projektseminarzuordnungen — Bewerbungsübersicht</div>
+        <div class="header-ctx-meta">WS&nbsp;2026/27 · Wirtschaftsinformatik</div>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:14px">
+      <div class="admin-badge"><div class="admin-badge-dot"></div>Studiendekan</div>
+      <div class="header-nav">
+        <a href="index.html">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+          Studierenden-Portal
+        </a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="frist-bar">
+  <div class="frist-bar-inner">
+    <div class="frist-dot"></div>
+    <span>Einschreibefrist abgelaufen · <strong>KI-Vorschläge erstellt: 01. Dezember 2026, 00:15 Uhr</strong>&nbsp;·&nbsp; Zuteilung durch Studiendekan ausstehend</span>
+  </div>
+</div>
+
+<main class="admin-main">
+
+  <!-- Stats -->
+  <div class="stats-bar">
+    <div class="stats-item">
+      <div class="stats-num" id="statBewerbungen">22</div>
+      <div class="stats-desc">Bewerbungen gesamt</div>
+      <div class="stats-sub">von 24 Studierenden im Kurs</div>
+    </div>
+    <div class="stats-item">
+      <div class="stats-num hl" id="statErstwunsch">82&thinsp;%</div>
+      <div class="stats-desc">Erstwunsch erfüllt</div>
+      <div class="rank-dist">
+        <div class="rank-dist-item"><div class="rank-dist-dot r1"></div>18&thinsp;×&thinsp;Rang&thinsp;1</div>
+        <div class="rank-dist-item"><div class="rank-dist-dot r2"></div>3&thinsp;×&thinsp;Rang&thinsp;2</div>
+        <div class="rank-dist-item"><div class="rank-dist-dot r3"></div>1&thinsp;×&thinsp;Rang&thinsp;3</div>
+      </div>
+      <div class="dist-bar">
+        <div class="dist-seg r1" style="width:81.8%"></div>
+        <div class="dist-seg r2" style="width:13.6%"></div>
+        <div class="dist-seg r3" style="width:4.5%"></div>
+      </div>
+    </div>
+    <div class="stats-item">
+      <div class="stats-num">8&thinsp;/&thinsp;8</div>
+      <div class="stats-desc">Projektseminare belegt</div>
+      <div class="stats-sub">Kapazität je Seminar: 10 Plätze</div>
+    </div>
+    <div class="stats-item">
+      <div class="stats-num ts">01.12.2026</div>
+      <div class="stats-desc">KI-Auswertung</div>
+      <div class="stats-sub">00:15 Uhr · Vorschläge erstellt</div>
+    </div>
+  </div>
+
+  <!-- Studiendekan Aktionsleiste -->
+  <div class="studiendekan-bar">
+    <div class="studiendekan-info">
+      <strong id="dekanHeadline">KI-Vorschläge liegen vor.</strong>
+      Bewerbungen und Motivationsschreiben prüfen, Zuordnungen bei Bedarf in der Spalte
+      <em>Zuordnung</em> anpassen und anschließend veröffentlichen. Die finale Entscheidung liegt beim Studiendekan.
+      <div class="publish-note" id="publishNote"></div>
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <button class="btn btn-ghost" id="resetBtn" onclick="handleReset()">Demo zurücksetzen</button>
+      <button class="btn btn-primary" id="publishBtn" onclick="handleVeroeffentlichen()">Ergebnisse veröffentlichen</button>
+    </div>
+  </div>
+
+  <!-- Seminarauslastung -->
+  <div class="section">
+    <h2 class="page-h2">Seminarauslastung</h2>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Projektseminar</th>
+          <th style="width:110px">Bewerbungen</th>
+          <th style="width:90px">Kapazität</th>
+          <th style="width:180px">Auslastung</th>
+          <th>Rang-Verteilung</th>
+        </tr>
+      </thead>
+      <tbody id="modulTableBody"></tbody>
+      <tfoot>
+        <tr>
+          <td colspan="5" style="padding:0">
+            <div class="table-footer">
+              <span>8 Projektseminare · 22 Bewerbungen</span>
+              <span>Einschreibeschluss 30.11.2026</span>
+            </div>
+          </td>
+        </tr>
+      </tfoot>
+    </table>
+  </div>
+
+  <!-- Bewerbungen und KI-Vorschläge -->
+  <div class="section">
+    <h2 class="page-h2">Bewerbungen und KI-Vorschläge</h2>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th style="width:100px">s-Nummer</th>
+          <th>Erstwunsch</th>
+          <th>Zweitwunsch</th>
+          <th>Drittwunsch</th>
+          <th style="width:180px">Zuordnung (änderbar)</th>
+          <th style="width:72px;text-align:center">Rang</th>
+          <th style="width:120px;text-align:center">Wunsch erfüllt</th>
+          <th style="width:72px;text-align:center">Motiv</th>
+        </tr>
+      </thead>
+      <tbody id="studentTableBody"></tbody>
+      <tfoot>
+        <tr>
+          <td colspan="8" style="padding:0">
+            <div class="table-footer">
+              <span id="tableFooterInfo">22 Bewerbungen · sortiert nach Einschreibezeitpunkt</span>
+              <span>KI-Auswertung: 01.12.2026, 00:15 Uhr</span>
+            </div>
+          </td>
+        </tr>
+      </tfoot>
+    </table>
+  </div>
+
+</main>
+
+
+<script>
+// Ausgelagert nach data/seminare.json und data/bewerbungen.json (vorher drei
+// hartcodierte, teils duplizierte Konstanten). Alle vier bleiben `const` und
+// werden nach dem Laden in-place befüllt statt neu zugewiesen — bestehende
+// Referenzen (Test-Harness, Funktionen weiter unten) bleiben dadurch gültig.
+//
+// KAPAZITAET ist jetzt eine Map pro Seminar-ID statt eines globalen Werts:
+// nur so lässt sich die von Prof. Wiedemann angefragte Szenario-Frage
+// ("ungleiche Verteilung mit Kapazitätsüberschreitung bei einzelnen Themen")
+// überhaupt durch reine Datenänderung in seminare.json nachstellen.
+const MODULE_SHORT = {};
+const MODULE_FULL  = {};
+const KAPAZITAET   = {};
+const STUDENTS = [];
+
+const dataReady = Promise.all([
+  fetch('data/seminare.json').then(r => r.json()),
+  fetch('data/bewerbungen.json').then(r => r.json()),
+]).then(([seminare, bewerbungen]) => {
+  seminare.forEach(s => {
+    MODULE_SHORT[s.id] = s.kurz;
+    MODULE_FULL[s.id]  = `${s.name} (${s.nr})`;
+    KAPAZITAET[s.id]   = s.kapazitaet;
+  });
+  STUDENTS.push(...bewerbungen);
+});
+
+const RANK_LABEL = { 1: 'Erstwunsch', 2: 'Zweitwunsch', 3: 'Drittwunsch' };
+
+// ── Ablage (Fake-Backend, geteilt mit index.html) ──────────────────────────
+const STORE_KEY = 'ps-enrollment-demo-v1';
+
+function store() {
+  try {
+    const raw = localStorage.getItem(STORE_KEY);
+    const s = raw ? JSON.parse(raw) : {};
+    return { bewerbung: s.bewerbung || null, zuordnungen: s.zuordnungen || {}, veroeffentlicht: !!s.veroeffentlicht };
+  } catch {
+    return { bewerbung: null, zuordnungen: {}, veroeffentlicht: false };
+  }
+}
+
+function saveStore(s) {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(s)); } catch { /* Privatmodus */ }
+}
+
+// ── Bewerbungsliste ────────────────────────────────────────────────────────
+// Beispieldaten plus die im Studierenden-Portal eingereichte Bewerbung.
+// Der in STUDENTS hinterlegte Wert ist der KI-Vorschlag; eine manuelle
+// Zuordnung aus der Ablage überschreibt ihn (US-009 AK6).
+function roster() {
+  const s = store();
+  const list = STUDENTS.map(x => ({ sNr: x.sNr, w: x.w, motiv: x.motiv, vorschlag: x.zugewiesen, quelle: 'demo' }));
+
+  if (s.bewerbung) {
+    const b = s.bewerbung;
+    const w = [b.wuensche[1], b.wuensche[2], b.wuensche[3]];
+    const eigene = { sNr: b.sNr, w, motiv: b.motivation || '', vorschlag: w[0], quelle: 'neu' };
+    const idx = list.findIndex(x => x.sNr === b.sNr);
+    if (idx >= 0) list[idx] = eigene; else list.unshift(eigene);
+  }
+
+  return list.map(x => {
+    const zugewiesen = Object.prototype.hasOwnProperty.call(s.zuordnungen, x.sNr)
+      ? s.zuordnungen[x.sNr]
+      : x.vorschlag;
+    const rangIdx = x.w.indexOf(zugewiesen);
+    return { ...x, zugewiesen, rang: rangIdx >= 0 ? rangIdx + 1 : null };
+  });
+}
+
+function belegung(list) {
+  const b = {};
+  Object.keys(MODULE_SHORT).forEach(id => { b[id] = 0; });
+  list.forEach(s => { if (s.zugewiesen && b[s.zugewiesen] !== undefined) b[s.zugewiesen]++; });
+  return b;
+}
+
+// ── Seminarauslastung ──────────────────────────────────────────────────────
+function renderModuleTable() {
+  const list = roster();
+  const bel  = belegung(list);
+  const stats = {};
+  Object.keys(MODULE_SHORT).forEach(id => {
+    stats[id] = { eingeschr: bel[id], kapazitaet: KAPAZITAET[id], rang1: 0, rang2: 0, rang3: 0 };
+  });
+  list.forEach(s => {
+    const st = stats[s.zugewiesen];
+    if (!st || !s.rang) return;
+    if (s.rang === 1) st.rang1++; else if (s.rang === 2) st.rang2++; else if (s.rang === 3) st.rang3++;
+  });
+
+  const order = Object.keys(MODULE_SHORT).sort((a, b) => stats[b].eingeschr - stats[a].eingeschr);
+  document.getElementById('modulTableBody').innerHTML = order.map(id => {
+    const s = stats[id];
+    const pct = Math.round(s.eingeschr / s.kapazitaet * 100);
+    const voll = s.eingeschr >= s.kapazitaet;
+    return `
+      <tr>
+        <td>
+          <div class="seminar-name">${MODULE_SHORT[id]}</div>
+          <div class="seminar-full">${MODULE_FULL[id]}</div>
+        </td>
+        <td style="font-family:'IBM Plex Mono',monospace;font-weight:600;${voll ? 'color:var(--error);' : ''}">${s.eingeschr}</td>
+        <td style="font-family:'IBM Plex Mono',monospace;color:var(--muted);">${s.kapazitaet}</td>
+        <td>
+          <div class="auslastung-wrap">
+            <div class="auslastung-bar"><div class="auslastung-fill" style="width:${Math.min(pct, 100)}%${voll ? ';background:var(--error)' : ''}"></div></div>
+            <div class="auslastung-pct">${pct}&thinsp;%</div>
+          </div>
+        </td>
+        <td>
+          <div class="rang-chips">
+            ${s.rang1 ? `<div class="rang-chip"><div class="rang-chip-dot r1"></div>${s.rang1}&thinsp;× Erst</div>` : ''}
+            ${s.rang2 ? `<div class="rang-chip"><div class="rang-chip-dot r2"></div>${s.rang2}&thinsp;× Zweit</div>` : ''}
+            ${s.rang3 ? `<div class="rang-chip"><div class="rang-chip-dot r3"></div>${s.rang3}&thinsp;× Dritt</div>` : ''}
+            ${!s.eingeschr ? `<span style="font-size:12px;color:var(--muted)">—</span>` : ''}
+          </div>
+        </td>
+      </tr>`;
+  }).join('');
+}
+
+// ── Bewerbungen ────────────────────────────────────────────────────────────
+function renderStudentTable() {
+  const list = roster();
+  const s    = store();
+  const gesperrt = s.veroeffentlicht;
+
+  document.getElementById('studentTableBody').innerHTML = list.map((st, i) => {
+    const hasMotiv  = st.motiv && st.motiv.trim().length > 0;
+    const geaendert = st.zugewiesen !== st.vorschlag;
+    const options = Object.keys(MODULE_SHORT).map(id =>
+      `<option value="${id}"${id === st.zugewiesen ? ' selected' : ''}>${MODULE_SHORT[id]}</option>`).join('');
+    const keine = `<option value=""${!st.zugewiesen ? ' selected' : ''}>— nicht zugeteilt —</option>`;
+
+    return `
+      <tr>
+        <td style="font-family:'IBM Plex Mono',monospace;font-size:12px;">
+          ${st.sNr}${st.quelle === 'neu' ? '<span class="origin-chip">neu</span>' : ''}
+        </td>
+        <td style="font-size:12px;">${MODULE_SHORT[st.w[0]] || '—'}</td>
+        <td style="font-size:12px;color:var(--soft);">${MODULE_SHORT[st.w[1]] || '—'}</td>
+        <td style="font-size:12px;color:var(--muted);">${MODULE_SHORT[st.w[2]] || '—'}</td>
+        <td>
+          <select class="assign-select${geaendert ? ' changed' : ''}" ${gesperrt ? 'disabled' : ''}
+                  onchange="changeZuordnung('${st.sNr}', this.value, this)">
+            ${keine}${options}
+          </select>
+          ${geaendert ? `<div style="font-size:10px;color:var(--orange);margin-top:3px">manuell geändert · Vorschlag: ${MODULE_SHORT[st.vorschlag] || '—'}</div>` : ''}
+        </td>
+        <td style="text-align:center;">
+          ${st.rang ? `<div style="display:flex;justify-content:center;"><div class="rank-badge r${st.rang}">${st.rang}</div></div>`
+                    : `<span style="font-size:11px;color:var(--muted)">—</span>`}
+        </td>
+        <td style="text-align:center;">
+          <div class="status-chip ${st.rang === 1 ? 'ok' : 'warn'}">
+            <div class="status-chip-dot"></div>
+            ${st.rang ? RANK_LABEL[st.rang] : 'offen'}
+          </div>
+        </td>
+        <td style="text-align:center;">
+          ${hasMotiv
+            ? `<button class="expand-btn" id="ebtn-${i}" onclick="toggleMotiv(${i})">
+                <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                Motiv
+               </button>`
+            : `<span style="font-size:11px;color:var(--muted)">—</span>`}
+        </td>
+      </tr>
+      <tr class="motiv-expand-row" id="motiv-row-${i}">
+        <td class="motiv-expand-cell" colspan="8">"${hasMotiv ? st.motiv : 'Kein Motivationsschreiben eingereicht.'}"</td>
+      </tr>`;
+  }).join('');
+
+  document.getElementById('tableFooterInfo').textContent =
+    `${list.length} Bewerbungen · sortiert nach Einschreibezeitpunkt`;
+}
+
+// ── Manuelle Zuordnung (US-009 AK6/AK7) ────────────────────────────────────
+function changeZuordnung(sNr, ziel, el) {
+  const s = store();
+
+  // AK7: Die Zuordnung darf die Kapazität nicht überschreiten.
+  if (ziel) {
+    const kuenftig = roster().map(x => (x.sNr === sNr ? { ...x, zugewiesen: ziel } : x));
+    if (belegung(kuenftig)[ziel] > KAPAZITAET[ziel]) {
+      alert(`"${MODULE_SHORT[ziel]}" ist mit ${KAPAZITAET[ziel]} Plätzen bereits voll belegt.\n\nBitte zuerst eine andere Zuordnung auflösen.`);
+      renderAll();
+      return;
+    }
+  }
+
+  s.zuordnungen[sNr] = ziel || null;
+  saveStore(s);
+  renderAll();
+}
+
+function handleVeroeffentlichen() {
+  const s = store();
+  if (s.veroeffentlicht) {
+    if (!confirm('Veröffentlichung zurücknehmen? Studierende sehen ihr Ergebnis dann nicht mehr.')) return;
+    s.veroeffentlicht = false;
+  } else {
+    const offen = roster().filter(x => !x.zugewiesen).length;
+    const warn = offen ? `\n\nAchtung: ${offen} Bewerbung(en) ohne Zuordnung.` : '';
+    if (!confirm('Ergebnisse verbindlich veröffentlichen?\n\nStudierende sehen danach ihre Zuteilung im Portal.' + warn)) return;
+    s.veroeffentlicht = true;
+  }
+  saveStore(s);
+  renderAll();
+}
+
+function handleReset() {
+  if (!confirm('Demo-Daten zurücksetzen?\n\nEingereichte Bewerbung, manuelle Zuordnungen und die Veröffentlichung werden gelöscht.')) return;
+  try { localStorage.removeItem(STORE_KEY); } catch { /* egal */ }
+  renderAll();
+}
+
+function toggleMotiv(i) {
+  const row = document.getElementById('motiv-row-' + i);
+  const btn = document.getElementById('ebtn-' + i);
+  const isOpen = row.classList.contains('visible');
+  row.classList.toggle('visible', !isOpen);
+  btn.classList.toggle('open', !isOpen);
+}
+
+// ── Kopfzeile und Kennzahlen ───────────────────────────────────────────────
+function renderHeader() {
+  const s    = store();
+  const list = roster();
+  const manuell = list.filter(x => x.zugewiesen !== x.vorschlag).length;
+  const offen   = list.filter(x => !x.zugewiesen).length;
+
+  document.getElementById('dekanHeadline').textContent =
+    s.veroeffentlicht ? 'Ergebnisse sind veröffentlicht.' : `${list.length} KI-Vorschläge liegen vor.`;
+
+  const teile = [];
+  if (manuell) teile.push(`${manuell} Zuordnung(en) manuell geändert`);
+  if (offen)   teile.push(`${offen} ohne Zuordnung`);
+  teile.push(s.veroeffentlicht
+    ? 'Studierende sehen ihre Zuteilung im Portal.'
+    : 'Noch nicht veröffentlicht — Studierende sehen das Ergebnis nicht.');
+  document.getElementById('publishNote').textContent = teile.join(' · ');
+
+  const btn = document.getElementById('publishBtn');
+  btn.textContent = s.veroeffentlicht ? 'Veröffentlichung zurücknehmen' : 'Ergebnisse veröffentlichen';
+  btn.className = 'btn ' + (s.veroeffentlicht ? 'btn-ghost' : 'btn-primary');
+
+  const erfuellt = list.filter(x => x.rang === 1).length;
+  const quote = list.length ? Math.round(erfuellt / list.length * 100) : 0;
+  const q = document.getElementById('statErstwunsch');
+  if (q) q.textContent = quote + ' %';
+  const n = document.getElementById('statBewerbungen');
+  if (n) n.textContent = list.length;
+}
+
+function renderAll() {
+  renderHeader();
+  renderModuleTable();
+  renderStudentTable();
+}
+
+dataReady.then(renderAll);
+</script>
+
+<!-- Prototyp-Hinweis -->
+<div class="proto-bar">
+  <strong>Prototyp zur Anforderungsvalidierung</strong> &mdash; HTW Dresden, Projektseminar Agentic Engineering WS&nbsp;2026/27.
+  Alle Bewerbungen, s-Nummern und Motivationstexte sind frei erfundene Beispieldaten. Kein Backend, keine Anmeldung.
+  <a href="https://github.com/htw-agentic-engineering/seminar-enrollment-prototype">Quellcode</a>
+</div>
+</body>
+</html>
