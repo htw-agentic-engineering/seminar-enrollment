@@ -21,6 +21,7 @@
 | S-Nummer | Hochschulinterne Benutzerkennung der Studierenden | `SNumber` |
 | Seminarübersicht | Liste aller verfügbaren Projektseminare mit Titel, Nummer und betreuendem Professor | `SeminarOverview` |
 | Seminarbeschreibung | Ausführliche Beschreibung eines Projektseminars, in der Regel als PDF bereitgestellt | `SeminarDescription` |
+| Einreichungszeitpunkt | Zeitpunkt, zu dem ein Studierender seine Bewerbung verbindlich eingereicht hat | `SubmittedAt` |
 
 ## Abkürzungen
 

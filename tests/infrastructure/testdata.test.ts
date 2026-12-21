@@ -35,6 +35,27 @@ describe('Testdaten: abgedeckte Fälle', () => {
   })
 })
 
+describe('Testdaten: realistische Größenordnung', () => {
+  it('haben 10 bis 12 Projektseminare mit je 6 Plätzen und 60 bis 72 Studierende', () => {
+    expect(projectSeminars.length).toBeGreaterThanOrEqual(10)
+    expect(projectSeminars.length).toBeLessThanOrEqual(12)
+    for (const s of projectSeminars) expect(s.capacity).toBe(6)
+    expect(applications.length).toBeGreaterThanOrEqual(60)
+    expect(applications.length).toBeLessThanOrEqual(72)
+  })
+
+  it('haben mehr Studierende als Plätze, damit der Grenzfall prüfbar ist', () => {
+    const places = projectSeminars.reduce((sum, s) => sum + s.capacity, 0)
+    expect(applications.length).toBeGreaterThan(places)
+  })
+
+  it('haben eindeutige Einreichungszeitpunkte, damit "zuletzt beworben" eindeutig ist', () => {
+    const times = applications.map((a) => a.submittedAt.getTime())
+    for (const t of times) expect(Number.isNaN(t)).toBe(false)
+    expect(new Set(times).size).toBe(times.length)
+  })
+})
+
 describe('Testdaten: in sich stimmig', () => {
   it('verweisen nur auf vorhandene Projektseminare', () => {
     const ids = new Set(projectSeminars.map((s) => s.id))

@@ -12,4 +12,6 @@ export interface Application {
   thirdChoice: string
   motivationLetter: string
   status: ApplicationStatus
+  /** Einreichungszeitpunkt. Bei Platzmangel zählt die Reihenfolge der Einreichung. */
+  submittedAt: Date
 }

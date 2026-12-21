@@ -6,5 +6,8 @@ import data from './testdata.json' with { type: 'json' }
 export const testdata: { projectSeminars: ProjectSeminar[]; applications: Application[] } = {
   projectSeminars: data.projectSeminars,
   // Die Statuswerte prüft tests/infrastructure/testdata.test.ts.
-  applications: data.applications as Application[],
+  applications: data.applications.map((a) => ({
+    ...(a as Omit<Application, 'submittedAt'>),
+    submittedAt: new Date(a.submittedAt),
+  })),
 }
