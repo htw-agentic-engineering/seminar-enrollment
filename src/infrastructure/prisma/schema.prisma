@@ -1,0 +1,74 @@
+// Feldnamen folgen docs/product/glossary.md (ADR-003).
+
+generator client {
+  provider               = "prisma-client"
+  output                 = "./generated"
+  generatedFileExtension = "ts"
+  importFileExtension    = "ts"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model ProjectSeminar {
+  id        String @id @default(cuid())
+  number    String @unique
+  title     String
+  professor String
+  capacity  Int
+
+  professorUserId String?
+  professorUser   User?   @relation(fields: [professorUserId], references: [id])
+
+  firstChoiceOf  Application[] @relation("FirstChoice")
+  secondChoiceOf Application[] @relation("SecondChoice")
+  thirdChoiceOf  Application[] @relation("ThirdChoice")
+  assignments    Assignment[]
+}
+
+enum Role {
+  STUDENT
+  PROFESSOR
+  ADMINISTRATION
+}
+
+// Keine Passwörter in der Datenbank (ADR-004).
+model User {
+  id          String  @id @default(cuid())
+  loginName   String  @unique
+  displayName String
+  role        Role
+  eligible    Boolean @default(false)
+
+  projectSeminars ProjectSeminar[]
+}
+
+enum ApplicationStatus {
+  SUBMITTED
+  IN_REVIEW
+  ASSIGNED
+}
+
+model Application {
+  id               String            @id @default(cuid())
+  sNumber          String            @unique
+  firstChoiceId    String
+  secondChoiceId   String
+  thirdChoiceId    String
+  motivationLetter String
+  status           ApplicationStatus @default(SUBMITTED)
+  submittedAt      DateTime          @default(now())
+
+  firstChoice  ProjectSeminar @relation("FirstChoice", fields: [firstChoiceId], references: [id])
+  secondChoice ProjectSeminar @relation("SecondChoice", fields: [secondChoiceId], references: [id])
+  thirdChoice  ProjectSeminar @relation("ThirdChoice", fields: [thirdChoiceId], references: [id])
+}
+
+model Assignment {
+  // Als Primärschlüssel: höchstens eine Zuteilung je S-Nummer.
+  sNumber          String         @id
+  projectSeminarId String
+  projectSeminar   ProjectSeminar @relation(fields: [projectSeminarId], references: [id])
+  manual           Boolean        @default(false)
+}

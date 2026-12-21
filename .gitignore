@@ -13,3 +13,6 @@ docs/reviews/
 .next/
 next-env.d.ts
 *.tsbuildinfo
+
+# Von "prisma generate" erzeugt
+src/infrastructure/prisma/generated/
