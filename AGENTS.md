@@ -19,6 +19,9 @@ Nur so weiß der Agent, wo das Projekt gerade wirklich steht.
 - Linting: <!-- … -->
 - Nach jedem `git pull`: `npm ci` (erzeugt auch den Prisma-Client)
 
+## Oberfläche
+Vor Arbeiten an der Oberfläche `docs/design/README.md` lesen.
+
 ## Datenbank und Testdaten
 - Einrichtung: README, Abschnitt „Schnellstart“
 - Testdaten: `tests/fixtures/testdata.json` (erfunden, speist Tests und Seed)

@@ -1,0 +1,31 @@
+/* Farben und Schrift aus docs/design/prototype/. Im Code die Variablen nutzen. */
+:root {
+  --orange: #e05a1c;
+  --orange-dark: #c44e18;
+  --dark: #1d1d1b;
+  --surface: #ffffff;
+  --bg: #f0f0f0;
+  --border: #c2c2c2;
+  --border-light: #e0e0e0;
+  --text: #1d1d1b;
+  --soft: #5c5c5c;
+  --muted: #9a9a9a;
+  --error: #c00000;
+  --error-bg: #fff5f4;
+  --success: #217a3c;
+  --success-bg: #f0f7f2;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 24px;
+  font-family: 'Open Sans', 'Helvetica Neue', Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
