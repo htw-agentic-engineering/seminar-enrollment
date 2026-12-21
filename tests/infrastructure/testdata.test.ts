@@ -95,13 +95,18 @@ describe('Testdaten: Demo-Nutzer und Rollen', () => {
     for (const u of users) expect(ROLES).toContain(u.role)
   })
 
+  it('enthalten eine Administration, die selbst ein Projektseminar betreut', () => {
+    const admins = new Set(withRole('ADMINISTRATION').map((u) => u.id))
+    expect(projectSeminars.some((s) => admins.has(s.professorUserId ?? ''))).toBe(true)
+  })
+
   it('haben eindeutige Anmeldekennungen', () => {
     expect(new Set(users.map((u) => u.loginName)).size).toBe(users.length)
   })
 
   it('ordnen jedes Projektseminar dem passenden Professor zu', () => {
     for (const s of projectSeminars) {
-      const professor = withRole('PROFESSOR').find((u) => u.id === s.professorUserId)
+      const professor = users.find((u) => u.id === s.professorUserId && u.role !== 'STUDENT')
       expect(professor?.displayName).toBe(s.professor)
     }
   })
