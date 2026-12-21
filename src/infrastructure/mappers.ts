@@ -2,6 +2,7 @@
 import type { Application } from '../domain/application.ts'
 import type { Assignment } from '../domain/assignment.ts'
 import type { ProjectSeminar } from '../domain/project-seminar.ts'
+import type { User } from '../domain/user.ts'
 import type * as db from './prisma/generated/client.ts'
 
 export const toProjectSeminar = (row: db.ProjectSeminar): ProjectSeminar => ({
@@ -10,6 +11,7 @@ export const toProjectSeminar = (row: db.ProjectSeminar): ProjectSeminar => ({
   title: row.title,
   professor: row.professor,
   capacity: row.capacity,
+  professorUserId: row.professorUserId ?? undefined,
 })
 
 export const toApplication = (row: db.Application): Application => ({
@@ -26,4 +28,12 @@ export const toApplication = (row: db.Application): Application => ({
 export const toAssignment = (row: db.Assignment): Assignment => ({
   sNumber: row.sNumber,
   projectSeminarId: row.projectSeminarId,
+})
+
+export const toUser = (row: db.User): User => ({
+  id: row.id,
+  loginName: row.loginName,
+  displayName: row.displayName,
+  role: row.role,
+  eligible: row.eligible,
 })

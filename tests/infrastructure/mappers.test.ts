@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { toApplication } from '../../src/infrastructure/mappers.ts'
+import { toApplication, toProjectSeminar } from '../../src/infrastructure/mappers.ts'
 
 describe('toApplication', () => {
   it('übersetzt die Fremdschlüssel in Erst-, Zweit- und Drittwunsch', () => {
@@ -24,5 +24,14 @@ describe('toApplication', () => {
       status: 'SUBMITTED',
       submittedAt: new Date('2026-10-01T08:00:00Z'),
     })
+  })
+})
+
+describe('toProjectSeminar', () => {
+  it('lässt den betreuenden Nutzer weg, wenn keiner zugeordnet ist', () => {
+    const row = { id: 'ps-01', number: 'PS-01', title: 'Titel', professor: 'Prof. Beispiel', capacity: 6 }
+
+    expect(toProjectSeminar({ ...row, professorUserId: null }).professorUserId).toBeUndefined()
+    expect(toProjectSeminar({ ...row, professorUserId: 'u-prof-01' }).professorUserId).toBe('u-prof-01')
   })
 })

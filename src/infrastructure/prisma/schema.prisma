@@ -18,10 +18,30 @@ model ProjectSeminar {
   professor String
   capacity  Int
 
+  professorUserId String?
+  professorUser   User?   @relation(fields: [professorUserId], references: [id])
+
   firstChoiceOf  Application[] @relation("FirstChoice")
   secondChoiceOf Application[] @relation("SecondChoice")
   thirdChoiceOf  Application[] @relation("ThirdChoice")
   assignments    Assignment[]
+}
+
+enum Role {
+  STUDENT
+  PROFESSOR
+  ADMINISTRATION
+}
+
+// Keine Passwörter in der Datenbank (ADR-004).
+model User {
+  id          String  @id @default(cuid())
+  loginName   String  @unique
+  displayName String
+  role        Role
+  eligible    Boolean @default(false)
+
+  projectSeminars ProjectSeminar[]
 }
 
 enum ApplicationStatus {

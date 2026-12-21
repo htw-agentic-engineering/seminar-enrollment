@@ -16,6 +16,8 @@ try {
     prisma.assignment.deleteMany(),
     prisma.application.deleteMany(),
     prisma.projectSeminar.deleteMany(),
+    prisma.user.deleteMany(),
+    prisma.user.createMany({ data: testdata.users }),
     prisma.projectSeminar.createMany({ data: testdata.projectSeminars }),
     prisma.application.createMany({
       data: testdata.applications.map(({ firstChoice, secondChoice, thirdChoice, ...rest }) => ({
@@ -27,7 +29,7 @@ try {
     }),
   ])
   console.log(
-    `Seed fertig: ${testdata.projectSeminars.length} Projektseminare, ${testdata.applications.length} Bewerbungen.`,
+    `Seed fertig: ${testdata.users.length} Nutzer, ${testdata.projectSeminars.length} Projektseminare, ${testdata.applications.length} Bewerbungen.`,
   )
 } finally {
   await prisma.$disconnect()
