@@ -17,6 +17,13 @@ Nur so weiß der Agent, wo das Projekt gerade wirklich steht.
 - Typprüfung: `npm run typecheck`
 - Starten: `npm run dev` (vorher einmal nach README „Schnellstart“ einrichten)
 - Linting: <!-- … -->
+- Nach jedem `git pull`: `npm ci` (erzeugt auch den Prisma-Client)
+
+## Datenbank und Testdaten
+- Einrichtung: README, Abschnitt „Schnellstart“
+- Testdaten: `tests/fixtures/testdata.json` (erfunden, speist Tests und Seed)
+- Prisma nur in `src/infrastructure/`. Das Schema liegt in `src/infrastructure/prisma/schema.prisma`.
+- Schemaänderungen und Migrationen führt ein Mensch aus (`npx prisma migrate dev`, danach `npx prisma generate`). Braucht eine Aufgabe ein neues Feld, zuerst nachfragen.
 
 ## Struktur
 - `src/presentation/` – Oberfläche bzw. API

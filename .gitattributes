@@ -1,0 +1,2 @@
+# Gleiche Zeilenenden auf allen Rechnern, sonst meldet Prisma unter Windows geänderte Migrationen.
+*.sql text eol=lf

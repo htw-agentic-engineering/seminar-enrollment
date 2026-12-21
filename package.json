@@ -11,18 +11,27 @@
     "setup": "git config core.hooksPath .githooks",
     "dev": "next dev",
     "build": "next build",
-    "start": "next start"
+    "start": "next start",
+    "postinstall": "prisma generate",
+    "db:migrate": "prisma migrate deploy",
+    "db:seed": "prisma db seed"
   },
   "devDependencies": {
     "@opencode-ai/plugin": "1.19.6",
     "@types/node": "26.6.11",
     "@types/react": "19.3.4",
+    "prisma": "7.10.1",
     "typescript": "7.0.2",
     "vitest": "5.1.2"
   },
   "dependencies": {
+    "@prisma/adapter-pg": "7.10.1",
+    "@prisma/client": "7.10.1",
     "next": "16.5.3",
     "react": "19.3.1",
     "react-dom": "19.3.1"
+  },
+  "engines": {
+    "node": ">=24"
   }
 }

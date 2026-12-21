@@ -5,6 +5,25 @@ Entsteht im Projektseminar Agentic Engineering an der HTW Dresden (WS 2026/27).
 
 > Work in progress – noch nicht für den Einsatz in Lehrveranstaltungen gedacht.
 
+## Schnellstart
+
+Voraussetzungen: Node.js 24, Git und Docker (gestartet).
+
+```
+npm ci                  # installiert alles und erzeugt den Prisma-Client
+cp .env.example .env    # Windows (PowerShell): copy .env.example .env
+docker compose up -d --wait
+npm run db:migrate      # Tabellen anlegen
+npm run db:seed         # Testdaten aus tests/fixtures/ laden (löscht vorher alle Daten)
+npm run dev             # http://localhost:3000
+```
+
+Prüfen: `npm test` und `npm run typecheck`. Datenbank stoppen: `docker compose down`, mit Daten löschen: `docker compose down -v`.
+
+**Schema ändern:** `src/infrastructure/prisma/schema.prisma` anpassen, dann `npx prisma migrate dev --name <kurz-was>` und `npx prisma generate`. Die Migration mit einchecken.
+
+**Prisma-Version:** Fest auf 7.x. Die Update-Meldung von Prisma empfiehlt eine Vorabversion von 8, bitte nicht ohne Absprache folgen.
+
 ## Nutzung
 Auf **Use this template** klicken. Das neue Repo ist fertig eingerichtet für die Arbeit mit einem Coding-Agenten (z. B. OpenCode).
 
