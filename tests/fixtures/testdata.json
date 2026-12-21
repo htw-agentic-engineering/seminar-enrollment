@@ -1,81 +1,682 @@
 {
+  "users": [
+    {
+      "id": "u-admin",
+      "loginName": "admin.demo",
+      "displayName": "Demo Administration",
+      "role": "ADMINISTRATION",
+      "eligible": false
+    },
+    {
+      "id": "u-prof-01",
+      "loginName": "prof.beispiel",
+      "displayName": "Prof. Beispiel",
+      "role": "PROFESSOR",
+      "eligible": false
+    },
+    {
+      "id": "u-prof-02",
+      "loginName": "prof.muster",
+      "displayName": "Prof. Muster",
+      "role": "PROFESSOR",
+      "eligible": false
+    },
+    {
+      "id": "u-prof-03",
+      "loginName": "prof.probe",
+      "displayName": "Prof. Probe",
+      "role": "PROFESSOR",
+      "eligible": false
+    },
+    {
+      "id": "u-prof-04",
+      "loginName": "prof.test",
+      "displayName": "Prof. Test",
+      "role": "PROFESSOR",
+      "eligible": false
+    },
+    {
+      "id": "u-prof-05",
+      "loginName": "prof.entwurf",
+      "displayName": "Prof. Entwurf",
+      "role": "PROFESSOR",
+      "eligible": false
+    },
+    {
+      "id": "u-prof-06",
+      "loginName": "prof.vorlage",
+      "displayName": "Prof. Vorlage",
+      "role": "PROFESSOR",
+      "eligible": false
+    },
+    {
+      "id": "u-prof-07",
+      "loginName": "prof.attrappe",
+      "displayName": "Prof. Attrappe",
+      "role": "PROFESSOR",
+      "eligible": false
+    },
+    {
+      "id": "u-prof-08",
+      "loginName": "prof.modell",
+      "displayName": "Prof. Modell",
+      "role": "PROFESSOR",
+      "eligible": false
+    },
+    {
+      "id": "u-prof-09",
+      "loginName": "prof.skizze",
+      "displayName": "Prof. Skizze",
+      "role": "PROFESSOR",
+      "eligible": false
+    },
+    {
+      "id": "u-prof-10",
+      "loginName": "prof.platzhalter",
+      "displayName": "Prof. Platzhalter",
+      "role": "PROFESSOR",
+      "eligible": false
+    },
+    {
+      "id": "u-prof-11",
+      "loginName": "prof.exempel",
+      "displayName": "Prof. Exempel",
+      "role": "PROFESSOR",
+      "eligible": false
+    },
+    {
+      "id": "u-s0000001",
+      "loginName": "s0000001",
+      "displayName": "Demo-Student 01",
+      "role": "STUDENT",
+      "eligible": true
+    },
+    {
+      "id": "u-s0000002",
+      "loginName": "s0000002",
+      "displayName": "Demo-Student 02",
+      "role": "STUDENT",
+      "eligible": true
+    },
+    {
+      "id": "u-s0000003",
+      "loginName": "s0000003",
+      "displayName": "Demo-Student 03",
+      "role": "STUDENT",
+      "eligible": true
+    },
+    {
+      "id": "u-s0000004",
+      "loginName": "s0000004",
+      "displayName": "Demo-Student 04",
+      "role": "STUDENT",
+      "eligible": true
+    },
+    {
+      "id": "u-s0000005",
+      "loginName": "s0000005",
+      "displayName": "Demo-Student 05",
+      "role": "STUDENT",
+      "eligible": true
+    },
+    {
+      "id": "u-s0000006",
+      "loginName": "s0000006",
+      "displayName": "Demo-Student 06",
+      "role": "STUDENT",
+      "eligible": true
+    },
+    {
+      "id": "u-s0000007",
+      "loginName": "s0000007",
+      "displayName": "Demo-Student 07",
+      "role": "STUDENT",
+      "eligible": true
+    },
+    {
+      "id": "u-s0000008",
+      "loginName": "s0000008",
+      "displayName": "Demo-Student 08",
+      "role": "STUDENT",
+      "eligible": true
+    },
+    {
+      "id": "u-s0000009",
+      "loginName": "s0000009",
+      "displayName": "Demo-Student 09",
+      "role": "STUDENT",
+      "eligible": true
+    },
+    {
+      "id": "u-s0000010",
+      "loginName": "s0000010",
+      "displayName": "Demo-Student 10",
+      "role": "STUDENT",
+      "eligible": true
+    },
+    {
+      "id": "u-s0000011",
+      "loginName": "s0000011",
+      "displayName": "Demo-Student 11",
+      "role": "STUDENT",
+      "eligible": true
+    },
+    {
+      "id": "u-s0000012",
+      "loginName": "s0000012",
+      "displayName": "Demo-Student 12",
+      "role": "STUDENT",
+      "eligible": true
+    },
+    {
+      "id": "u-s0000013",
+      "loginName": "s0000013",
+      "displayName": "Demo-Student 13",
+      "role": "STUDENT",
+      "eligible": true
+    },
+    {
+      "id": "u-s0000014",
+      "loginName": "s0000014",
+      "displayName": "Demo-Student 14",
+      "role": "STUDENT",
+      "eligible": true
+    },
+    {
+      "id": "u-s0000015",
+      "loginName": "s0000015",
+      "displayName": "Demo-Student 15",
+      "role": "STUDENT",
+      "eligible": true
+    },
+    {
+      "id": "u-s0000016",
+      "loginName": "s0000016",
+      "displayName": "Demo-Student 16",
+      "role": "STUDENT",
+      "eligible": true
+    },
+    {
+      "id": "u-s0000017",
+      "loginName": "s0000017",
+      "displayName": "Demo-Student 17",
+      "role": "STUDENT",
+      "eligible": true
+    },
+    {
+      "id": "u-s0000018",
+      "loginName": "s0000018",
+      "displayName": "Demo-Student 18",
+      "role": "STUDENT",
+      "eligible": true
+    },
+    {
+      "id": "u-s0000019",
+      "loginName": "s0000019",
+      "displayName": "Demo-Student 19",
+      "role": "STUDENT",
+      "eligible": true
+    },
+    {
+      "id": "u-s0000020",
+      "loginName": "s0000020",
+      "displayName": "Demo-Student 20",
+      "role": "STUDENT",
+      "eligible": true
+    },
+    {
+      "id": "u-s0000021",
+      "loginName": "s0000021",
+      "displayName": "Demo-Student 21",
+      "role": "STUDENT",
+      "eligible": true
+    },
+    {
+      "id": "u-s0000022",
+      "loginName": "s0000022",
+      "displayName": "Demo-Student 22",
+      "role": "STUDENT",
+      "eligible": true
+    },
+    {
+      "id": "u-s0000023",
+      "loginName": "s0000023",
+      "displayName": "Demo-Student 23",
+      "role": "STUDENT",
+      "eligible": true
+    },
+    {
+      "id": "u-s0000024",
+      "loginName": "s0000024",
+      "displayName": "Demo-Student 24",
+      "role": "STUDENT",
+      "eligible": true
+    },
+    {
+      "id": "u-s0000025",
+      "loginName": "s0000025",
+      "displayName": "Demo-Student 25",
+      "role": "STUDENT",
+      "eligible": true
+    },
+    {
+      "id": "u-s0000026",
+      "loginName": "s0000026",
+      "displayName": "Demo-Student 26",
+      "role": "STUDENT",
+      "eligible": true
+    },
+    {
+      "id": "u-s0000027",
+      "loginName": "s0000027",
+      "displayName": "Demo-Student 27",
+      "role": "STUDENT",
+      "eligible": true
+    },
+    {
+      "id": "u-s0000028",
+      "loginName": "s0000028",
+      "displayName": "Demo-Student 28",
+      "role": "STUDENT",
+      "eligible": true
+    },
+    {
+      "id": "u-s0000029",
+      "loginName": "s0000029",
+      "displayName": "Demo-Student 29",
+      "role": "STUDENT",
+      "eligible": true
+    },
+    {
+      "id": "u-s0000030",
+      "loginName": "s0000030",
+      "displayName": "Demo-Student 30",
+      "role": "STUDENT",
+      "eligible": true
+    },
+    {
+      "id": "u-s0000031",
+      "loginName": "s0000031",
+      "displayName": "Demo-Student 31",
+      "role": "STUDENT",
+      "eligible": true
+    },
+    {
+      "id": "u-s0000032",
+      "loginName": "s0000032",
+      "displayName": "Demo-Student 32",
+      "role": "STUDENT",
+      "eligible": true
+    },
+    {
+      "id": "u-s0000033",
+      "loginName": "s0000033",
+      "displayName": "Demo-Student 33",
+      "role": "STUDENT",
+      "eligible": true
+    },
+    {
+      "id": "u-s0000034",
+      "loginName": "s0000034",
+      "displayName": "Demo-Student 34",
+      "role": "STUDENT",
+      "eligible": true
+    },
+    {
+      "id": "u-s0000035",
+      "loginName": "s0000035",
+      "displayName": "Demo-Student 35",
+      "role": "STUDENT",
+      "eligible": true
+    },
+    {
+      "id": "u-s0000036",
+      "loginName": "s0000036",
+      "displayName": "Demo-Student 36",
+      "role": "STUDENT",
+      "eligible": true
+    },
+    {
+      "id": "u-s0000037",
+      "loginName": "s0000037",
+      "displayName": "Demo-Student 37",
+      "role": "STUDENT",
+      "eligible": true
+    },
+    {
+      "id": "u-s0000038",
+      "loginName": "s0000038",
+      "displayName": "Demo-Student 38",
+      "role": "STUDENT",
+      "eligible": true
+    },
+    {
+      "id": "u-s0000039",
+      "loginName": "s0000039",
+      "displayName": "Demo-Student 39",
+      "role": "STUDENT",
+      "eligible": true
+    },
+    {
+      "id": "u-s0000040",
+      "loginName": "s0000040",
+      "displayName": "Demo-Student 40",
+      "role": "STUDENT",
+      "eligible": true
+    },
+    {
+      "id": "u-s0000041",
+      "loginName": "s0000041",
+      "displayName": "Demo-Student 41",
+      "role": "STUDENT",
+      "eligible": true
+    },
+    {
+      "id": "u-s0000042",
+      "loginName": "s0000042",
+      "displayName": "Demo-Student 42",
+      "role": "STUDENT",
+      "eligible": true
+    },
+    {
+      "id": "u-s0000043",
+      "loginName": "s0000043",
+      "displayName": "Demo-Student 43",
+      "role": "STUDENT",
+      "eligible": true
+    },
+    {
+      "id": "u-s0000044",
+      "loginName": "s0000044",
+      "displayName": "Demo-Student 44",
+      "role": "STUDENT",
+      "eligible": true
+    },
+    {
+      "id": "u-s0000045",
+      "loginName": "s0000045",
+      "displayName": "Demo-Student 45",
+      "role": "STUDENT",
+      "eligible": true
+    },
+    {
+      "id": "u-s0000046",
+      "loginName": "s0000046",
+      "displayName": "Demo-Student 46",
+      "role": "STUDENT",
+      "eligible": true
+    },
+    {
+      "id": "u-s0000047",
+      "loginName": "s0000047",
+      "displayName": "Demo-Student 47",
+      "role": "STUDENT",
+      "eligible": true
+    },
+    {
+      "id": "u-s0000048",
+      "loginName": "s0000048",
+      "displayName": "Demo-Student 48",
+      "role": "STUDENT",
+      "eligible": true
+    },
+    {
+      "id": "u-s0000049",
+      "loginName": "s0000049",
+      "displayName": "Demo-Student 49",
+      "role": "STUDENT",
+      "eligible": true
+    },
+    {
+      "id": "u-s0000050",
+      "loginName": "s0000050",
+      "displayName": "Demo-Student 50",
+      "role": "STUDENT",
+      "eligible": true
+    },
+    {
+      "id": "u-s0000051",
+      "loginName": "s0000051",
+      "displayName": "Demo-Student 51",
+      "role": "STUDENT",
+      "eligible": true
+    },
+    {
+      "id": "u-s0000052",
+      "loginName": "s0000052",
+      "displayName": "Demo-Student 52",
+      "role": "STUDENT",
+      "eligible": true
+    },
+    {
+      "id": "u-s0000053",
+      "loginName": "s0000053",
+      "displayName": "Demo-Student 53",
+      "role": "STUDENT",
+      "eligible": true
+    },
+    {
+      "id": "u-s0000054",
+      "loginName": "s0000054",
+      "displayName": "Demo-Student 54",
+      "role": "STUDENT",
+      "eligible": true
+    },
+    {
+      "id": "u-s0000055",
+      "loginName": "s0000055",
+      "displayName": "Demo-Student 55",
+      "role": "STUDENT",
+      "eligible": true
+    },
+    {
+      "id": "u-s0000056",
+      "loginName": "s0000056",
+      "displayName": "Demo-Student 56",
+      "role": "STUDENT",
+      "eligible": true
+    },
+    {
+      "id": "u-s0000057",
+      "loginName": "s0000057",
+      "displayName": "Demo-Student 57",
+      "role": "STUDENT",
+      "eligible": true
+    },
+    {
+      "id": "u-s0000058",
+      "loginName": "s0000058",
+      "displayName": "Demo-Student 58",
+      "role": "STUDENT",
+      "eligible": true
+    },
+    {
+      "id": "u-s0000059",
+      "loginName": "s0000059",
+      "displayName": "Demo-Student 59",
+      "role": "STUDENT",
+      "eligible": true
+    },
+    {
+      "id": "u-s0000060",
+      "loginName": "s0000060",
+      "displayName": "Demo-Student 60",
+      "role": "STUDENT",
+      "eligible": true
+    },
+    {
+      "id": "u-s0000061",
+      "loginName": "s0000061",
+      "displayName": "Demo-Student 61",
+      "role": "STUDENT",
+      "eligible": true
+    },
+    {
+      "id": "u-s0000062",
+      "loginName": "s0000062",
+      "displayName": "Demo-Student 62",
+      "role": "STUDENT",
+      "eligible": true
+    },
+    {
+      "id": "u-s0000063",
+      "loginName": "s0000063",
+      "displayName": "Demo-Student 63",
+      "role": "STUDENT",
+      "eligible": true
+    },
+    {
+      "id": "u-s0000064",
+      "loginName": "s0000064",
+      "displayName": "Demo-Student 64",
+      "role": "STUDENT",
+      "eligible": true
+    },
+    {
+      "id": "u-s0000065",
+      "loginName": "s0000065",
+      "displayName": "Demo-Student 65",
+      "role": "STUDENT",
+      "eligible": true
+    },
+    {
+      "id": "u-s0000066",
+      "loginName": "s0000066",
+      "displayName": "Demo-Student 66",
+      "role": "STUDENT",
+      "eligible": true
+    },
+    {
+      "id": "u-s0000067",
+      "loginName": "s0000067",
+      "displayName": "Demo-Student 67",
+      "role": "STUDENT",
+      "eligible": true
+    },
+    {
+      "id": "u-s0000068",
+      "loginName": "s0000068",
+      "displayName": "Demo-Student 68",
+      "role": "STUDENT",
+      "eligible": true
+    },
+    {
+      "id": "u-s0000069",
+      "loginName": "s0000069",
+      "displayName": "Demo-Student 69",
+      "role": "STUDENT",
+      "eligible": true
+    },
+    {
+      "id": "u-s0000070",
+      "loginName": "s0000070",
+      "displayName": "Demo-Student 70",
+      "role": "STUDENT",
+      "eligible": true
+    },
+    {
+      "id": "u-s0000090",
+      "loginName": "s0000090",
+      "displayName": "Demo-Student ohne Bewerbung",
+      "role": "STUDENT",
+      "eligible": true
+    },
+    {
+      "id": "u-s0000099",
+      "loginName": "s0000099",
+      "displayName": "Demo-Student ohne Berechtigung",
+      "role": "STUDENT",
+      "eligible": false
+    }
+  ],
   "projectSeminars": [
     {
       "id": "ps-01",
       "number": "PS-01",
       "title": "Agentic Engineering",
       "professor": "Prof. Beispiel",
-      "capacity": 6
+      "capacity": 6,
+      "professorUserId": "u-prof-01"
     },
     {
       "id": "ps-02",
       "number": "PS-02",
       "title": "Webentwicklung in der Praxis",
       "professor": "Prof. Muster",
-      "capacity": 6
+      "capacity": 6,
+      "professorUserId": "u-prof-02"
     },
     {
       "id": "ps-03",
       "number": "PS-03",
       "title": "Datenanalyse mit offenen Daten",
       "professor": "Prof. Probe",
-      "capacity": 6
+      "capacity": 6,
+      "professorUserId": "u-prof-03"
     },
     {
       "id": "ps-04",
       "number": "PS-04",
       "title": "IT-Sicherheit im Mittelstand",
       "professor": "Prof. Test",
-      "capacity": 6
+      "capacity": 6,
+      "professorUserId": "u-prof-04"
     },
     {
       "id": "ps-05",
       "number": "PS-05",
       "title": "Mobile Anwendungen",
       "professor": "Prof. Entwurf",
-      "capacity": 6
+      "capacity": 6,
+      "professorUserId": "u-prof-05"
     },
     {
       "id": "ps-06",
       "number": "PS-06",
       "title": "Prozessautomatisierung",
       "professor": "Prof. Vorlage",
-      "capacity": 6
+      "capacity": 6,
+      "professorUserId": "u-prof-06"
     },
     {
       "id": "ps-07",
       "number": "PS-07",
       "title": "Visualisierung und Dashboards",
       "professor": "Prof. Attrappe",
-      "capacity": 6
+      "capacity": 6,
+      "professorUserId": "u-prof-07"
     },
     {
       "id": "ps-08",
       "number": "PS-08",
       "title": "Cloud-Infrastruktur",
       "professor": "Prof. Modell",
-      "capacity": 6
+      "capacity": 6,
+      "professorUserId": "u-prof-08"
     },
     {
       "id": "ps-09",
       "number": "PS-09",
       "title": "Softwarequalität und Testen",
       "professor": "Prof. Skizze",
-      "capacity": 6
+      "capacity": 6,
+      "professorUserId": "u-prof-09"
     },
     {
       "id": "ps-10",
       "number": "PS-10",
       "title": "Digitale Verwaltung",
       "professor": "Prof. Platzhalter",
-      "capacity": 6
+      "capacity": 6,
+      "professorUserId": "u-prof-10"
     },
     {
       "id": "ps-11",
       "number": "PS-11",
       "title": "Barrierefreie Oberflächen",
       "professor": "Prof. Exempel",
-      "capacity": 6
+      "capacity": 6,
+      "professorUserId": "u-prof-11"
     }
   ],
   "applications": [
