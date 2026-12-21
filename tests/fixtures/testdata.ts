@@ -1,5 +1,5 @@
-import type { Application } from '../../domain/application.ts'
-import type { ProjectSeminar } from '../../domain/project-seminar.ts'
+import type { Application } from '../../src/domain/application.ts'
+import type { ProjectSeminar } from '../../src/domain/project-seminar.ts'
 import data from './testdata.json' with { type: 'json' }
 
 /** Erfundene Daten. Einzige Quelle für das Seed-Skript und die Tests. */

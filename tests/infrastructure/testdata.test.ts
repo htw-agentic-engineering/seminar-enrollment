@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { APPLICATION_STATUSES, type Application } from '../../src/domain/application.ts'
-import { testdata } from '../../src/infrastructure/testdata/testdata.ts'
+import { testdata } from '../fixtures/testdata.ts'
 
 const { projectSeminars, applications } = testdata
 const choicesOf = (a: Application) => [a.firstChoice, a.secondChoice, a.thirdChoice]
