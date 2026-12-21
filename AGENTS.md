@@ -15,7 +15,7 @@ Nur so weiß der Agent, wo das Projekt gerade wirklich steht.
 ## Befehle
 - Tests: `npm test`
 - Typprüfung: `npm run typecheck`
-- Starten: <!-- … -->
+- Starten: `npm run dev` (vorher einmal nach README „Schnellstart“ einrichten)
 - Linting: <!-- … -->
 
 ## Struktur

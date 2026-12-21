@@ -8,3 +8,8 @@ docs/reviews/
 
 # Lokale Umgebungswerte, siehe .env.example
 .env
+
+# Next.js
+.next/
+next-env.d.ts
+*.tsbuildinfo
