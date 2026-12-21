@@ -1,0 +1,10 @@
+import type { Application } from '../../domain/application.ts'
+import type { ProjectSeminar } from '../../domain/project-seminar.ts'
+import data from './testdata.json' with { type: 'json' }
+
+/** Erfundene Daten. Einzige Quelle für das Seed-Skript und die Tests. */
+export const testdata: { projectSeminars: ProjectSeminar[]; applications: Application[] } = {
+  projectSeminars: data.projectSeminars,
+  // Die Statuswerte prüft tests/infrastructure/testdata.test.ts.
+  applications: data.applications as Application[],
+}

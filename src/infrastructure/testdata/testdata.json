@@ -1,0 +1,163 @@
+{
+  "projectSeminars": [
+    {
+      "id": "ps-01",
+      "number": "PS-01",
+      "title": "Agentic Engineering",
+      "professor": "Prof. Beispiel",
+      "capacity": 3
+    },
+    {
+      "id": "ps-02",
+      "number": "PS-02",
+      "title": "Webentwicklung in der Praxis",
+      "professor": "Prof. Muster",
+      "capacity": 2
+    },
+    {
+      "id": "ps-03",
+      "number": "PS-03",
+      "title": "Datenanalyse mit offenen Daten",
+      "professor": "Prof. Probe",
+      "capacity": 2
+    },
+    {
+      "id": "ps-04",
+      "number": "PS-04",
+      "title": "IT-Sicherheit im Mittelstand",
+      "professor": "Prof. Test",
+      "capacity": 1
+    },
+    {
+      "id": "ps-05",
+      "number": "PS-05",
+      "title": "Mobile Anwendungen",
+      "professor": "Prof. Entwurf",
+      "capacity": 1
+    },
+    {
+      "id": "ps-06",
+      "number": "PS-06",
+      "title": "Prozessautomatisierung",
+      "professor": "Prof. Vorlage",
+      "capacity": 1
+    },
+    {
+      "id": "ps-07",
+      "number": "PS-07",
+      "title": "Visualisierung und Dashboards",
+      "professor": "Prof. Attrappe",
+      "capacity": 4
+    }
+  ],
+  "applications": [
+    {
+      "id": "app-01",
+      "sNumber": "s0000001",
+      "firstChoice": "ps-01",
+      "secondChoice": "ps-02",
+      "thirdChoice": "ps-03",
+      "motivationLetter": "Erfundenes Motivationsschreiben 01: Ich interessiere mich für das Thema meines Erstwunsches.",
+      "status": "SUBMITTED"
+    },
+    {
+      "id": "app-02",
+      "sNumber": "s0000002",
+      "firstChoice": "ps-01",
+      "secondChoice": "ps-02",
+      "thirdChoice": "ps-07",
+      "motivationLetter": "Erfundenes Motivationsschreiben 02: Ich interessiere mich für das Thema meines Erstwunsches.",
+      "status": "SUBMITTED"
+    },
+    {
+      "id": "app-03",
+      "sNumber": "s0000003",
+      "firstChoice": "ps-01",
+      "secondChoice": "ps-03",
+      "thirdChoice": "ps-02",
+      "motivationLetter": "Erfundenes Motivationsschreiben 03: Ich interessiere mich für das Thema meines Erstwunsches.",
+      "status": "SUBMITTED"
+    },
+    {
+      "id": "app-04",
+      "sNumber": "s0000004",
+      "firstChoice": "ps-01",
+      "secondChoice": "ps-03",
+      "thirdChoice": "ps-07",
+      "motivationLetter": "Erfundenes Motivationsschreiben 04: Ich interessiere mich für das Thema meines Erstwunsches.",
+      "status": "SUBMITTED"
+    },
+    {
+      "id": "app-05",
+      "sNumber": "s0000005",
+      "firstChoice": "ps-01",
+      "secondChoice": "ps-07",
+      "thirdChoice": "ps-02",
+      "motivationLetter": "Erfundenes Motivationsschreiben 05: Ich interessiere mich für das Thema meines Erstwunsches.",
+      "status": "SUBMITTED"
+    },
+    {
+      "id": "app-06",
+      "sNumber": "s0000006",
+      "firstChoice": "ps-02",
+      "secondChoice": "ps-01",
+      "thirdChoice": "ps-03",
+      "motivationLetter": "Erfundenes Motivationsschreiben 06: Ich interessiere mich für das Thema meines Erstwunsches.",
+      "status": "SUBMITTED"
+    },
+    {
+      "id": "app-07",
+      "sNumber": "s0000007",
+      "firstChoice": "ps-02",
+      "secondChoice": "ps-03",
+      "thirdChoice": "ps-01",
+      "motivationLetter": "Erfundenes Motivationsschreiben 07: Ich interessiere mich für das Thema meines Erstwunsches.",
+      "status": "SUBMITTED"
+    },
+    {
+      "id": "app-08",
+      "sNumber": "s0000008",
+      "firstChoice": "ps-03",
+      "secondChoice": "ps-01",
+      "thirdChoice": "ps-02",
+      "motivationLetter": "Erfundenes Motivationsschreiben 08: Ich interessiere mich für das Thema meines Erstwunsches.",
+      "status": "SUBMITTED"
+    },
+    {
+      "id": "app-09",
+      "sNumber": "s0000009",
+      "firstChoice": "ps-04",
+      "secondChoice": "ps-05",
+      "thirdChoice": "ps-06",
+      "motivationLetter": "Erfundenes Motivationsschreiben 09: Ich interessiere mich für das Thema meines Erstwunsches.",
+      "status": "SUBMITTED"
+    },
+    {
+      "id": "app-10",
+      "sNumber": "s0000010",
+      "firstChoice": "ps-04",
+      "secondChoice": "ps-06",
+      "thirdChoice": "ps-05",
+      "motivationLetter": "Erfundenes Motivationsschreiben 10: Ich interessiere mich für das Thema meines Erstwunsches.",
+      "status": "SUBMITTED"
+    },
+    {
+      "id": "app-11",
+      "sNumber": "s0000011",
+      "firstChoice": "ps-05",
+      "secondChoice": "ps-04",
+      "thirdChoice": "ps-06",
+      "motivationLetter": "Erfundenes Motivationsschreiben 11: Ich interessiere mich für das Thema meines Erstwunsches.",
+      "status": "SUBMITTED"
+    },
+    {
+      "id": "app-12",
+      "sNumber": "s0000012",
+      "firstChoice": "ps-06",
+      "secondChoice": "ps-05",
+      "thirdChoice": "ps-04",
+      "motivationLetter": "Erfundenes Motivationsschreiben 12: Ich interessiere mich für das Thema meines Erstwunsches.",
+      "status": "SUBMITTED"
+    }
+  ]
+}
