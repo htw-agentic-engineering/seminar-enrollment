@@ -21,6 +21,11 @@
 | S-Nummer | Hochschulinterne Benutzerkennung der Studierenden | `SNumber` |
 | Seminarübersicht | Liste aller verfügbaren Projektseminare mit Titel, Nummer und betreuendem Professor | `SeminarOverview` |
 | Seminarbeschreibung | Ausführliche Beschreibung eines Projektseminars, in der Regel als PDF bereitgestellt | `SeminarDescription` |
+| Einreichungszeitpunkt | Zeitpunkt, zu dem ein Studierender seine Bewerbung verbindlich eingereicht hat | `SubmittedAt` |
+| Nutzer | Person, die sich an der Anwendung anmeldet | `User` |
+| Rolle | Bestimmt, was ein Nutzer sehen und tun darf: Studierende (`STUDENT`), Professor (`PROFESSOR`), Administration (`ADMINISTRATION`). Die Administration darf alles und sieht alle Ansichten | `Role` |
+| Manuelle Zuteilung | Von der Administration gesetzte oder geänderte Zuteilung. Bleibt bei einem neuen Vorschlag erhalten | `manual` |
+| Anmeldekennung | Kennung, mit der sich ein Nutzer anmeldet. Bei Studierenden die S-Nummer | `LoginName` |
 
 ## Abkürzungen
 
