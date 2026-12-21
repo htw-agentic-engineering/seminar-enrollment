@@ -1,0 +1,23 @@
+# Lokale PostgreSQL-Datenbank für die Entwicklung (ADR-002). Nur Testdaten.
+name: seminar-enrollment
+
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-seminar}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-seminar}
+      POSTGRES_DB: ${POSTGRES_DB:-seminar}
+    ports:
+      # Nur auf dem eigenen Rechner erreichbar.
+      - "127.0.0.1:${POSTGRES_PORT:-5434}:5432"
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+volumes:
+  db-data:

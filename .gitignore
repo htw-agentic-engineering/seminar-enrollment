@@ -5,3 +5,6 @@ node_modules/
 
 # Ausführliche Berichte von /review und review-check
 docs/reviews/
+
+# Lokale Umgebungswerte, siehe .env.example
+.env
