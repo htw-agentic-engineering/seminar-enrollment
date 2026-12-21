@@ -3,7 +3,7 @@
     {
       "id": "u-admin",
       "loginName": "admin.demo",
-      "displayName": "Demo Administration",
+      "displayName": "Prof. Exempel",
       "role": "ADMINISTRATION",
       "eligible": false
     },
@@ -74,13 +74,6 @@
       "id": "u-prof-10",
       "loginName": "prof.platzhalter",
       "displayName": "Prof. Platzhalter",
-      "role": "PROFESSOR",
-      "eligible": false
-    },
-    {
-      "id": "u-prof-11",
-      "loginName": "prof.exempel",
-      "displayName": "Prof. Exempel",
       "role": "PROFESSOR",
       "eligible": false
     },
@@ -676,7 +669,7 @@
       "title": "Barrierefreie Oberflächen",
       "professor": "Prof. Exempel",
       "capacity": 6,
-      "professorUserId": "u-prof-11"
+      "professorUserId": "u-admin"
     }
   ],
   "applications": [
