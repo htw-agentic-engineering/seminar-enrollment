@@ -1,8 +1,10 @@
 import { describe, expect, it } from 'vitest'
 import { APPLICATION_STATUSES, type Application } from '../../src/domain/application.ts'
+import { ROLES, type Role } from '../../src/domain/user.ts'
 import { testdata } from '../fixtures/testdata.ts'
 
-const { projectSeminars, applications } = testdata
+const { users, projectSeminars, applications } = testdata
+const withRole = (role: Role) => users.filter((u) => u.role === role)
 const choicesOf = (a: Application) => [a.firstChoice, a.secondChoice, a.thirdChoice]
 const interestedIn = (seminarId: string) => applications.filter((a) => choicesOf(a).includes(seminarId))
 
@@ -83,5 +85,40 @@ describe('Testdaten: in sich stimmig', () => {
 
   it('haben positive Platzkapazitäten', () => {
     for (const s of projectSeminars) expect(s.capacity).toBeGreaterThan(0)
+  })
+})
+
+describe('Testdaten: Demo-Nutzer und Rollen', () => {
+  it('enthalten jede Rolle und mindestens zwei Professoren, um getrennte Ansichten zu prüfen', () => {
+    for (const role of ROLES) expect(withRole(role).length).toBeGreaterThan(0)
+    expect(withRole('PROFESSOR').length).toBeGreaterThan(1)
+    for (const u of users) expect(ROLES).toContain(u.role)
+  })
+
+  it('haben eindeutige Anmeldekennungen', () => {
+    expect(new Set(users.map((u) => u.loginName)).size).toBe(users.length)
+  })
+
+  it('ordnen jedes Projektseminar dem passenden Professor zu', () => {
+    for (const s of projectSeminars) {
+      const professor = withRole('PROFESSOR').find((u) => u.id === s.professorUserId)
+      expect(professor?.displayName).toBe(s.professor)
+    }
+  })
+
+  it('haben zu jeder Bewerbung einen berechtigten Studierenden', () => {
+    for (const a of applications) {
+      expect(withRole('STUDENT').find((u) => u.loginName === a.sNumber)?.eligible).toBe(true)
+    }
+  })
+
+  it('enthalten einen Studierenden ohne Bewerbung und einen ohne Berechtigung', () => {
+    const applicants = new Set(applications.map((a) => a.sNumber))
+    expect(withRole('STUDENT').some((u) => u.eligible && !applicants.has(u.loginName))).toBe(true)
+    expect(withRole('STUDENT').some((u) => !u.eligible)).toBe(true)
+  })
+
+  it('enthalten keine Passwörter', () => {
+    for (const u of users) expect(Object.keys(u).join()).not.toMatch(/password|passwort/i)
   })
 })
