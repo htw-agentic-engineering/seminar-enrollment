@@ -13,9 +13,11 @@ Closes #
      Musstest du nachsteuern? Wo lag er daneben? -->
 
 ## Review-Agenten
-- [ ] `/review` und danach `/review-check` sind gelaufen
+- [ ] `/review` ist gelaufen (inkl. automatischer Nachprüfung durch `review-check`)
 
-<!-- Jeden bestätigten Fund aus /review-check eintragen. „Keine bestätigten Funde“ ist auch ein Ergebnis. -->
+<!-- Jeden bestätigten Fund aus /review-check eintragen. „Keine bestätigten Funde“ ist auch ein Ergebnis.
+     Belege und verworfene Funde stehen lokal in docs/reviews/issue-<Nr>/ (nicht committet). -->
+- Durchläufe bis keine offenen Funde: 
 | Fund | Behoben / Abgelehnt | Begründung bei Ablehnung |
 | --- | --- | --- |
 | | | |

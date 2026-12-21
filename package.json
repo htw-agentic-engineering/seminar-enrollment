@@ -5,7 +5,10 @@
   "type": "module",
   "scripts": {
     "test": "vitest run --passWithNoTests",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "next": "node scripts/local/next.mjs",
+    "start-issue": "node scripts/local/start-issue.mjs",
+    "setup": "git config core.hooksPath .githooks"
   },
   "devDependencies": {
     "@opencode-ai/plugin": "1.19.6",
